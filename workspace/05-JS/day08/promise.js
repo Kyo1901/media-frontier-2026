@@ -15,9 +15,9 @@ const wait = (ms, shouldFail) =>
     new Promise( (resolve, reject) => {
         addCard("실행!");
         setTimeout( ()=> { 
-            if(shouldFail) reject("실패");
-            else resolve("성공 값");
-        }, ms);
+            if(shouldFail) reject("실패");  // 거절 → catch 수행
+            else resolve("성공 값");        // 이행 → then 수행
+        }, ms); 
     })
 
 
