@@ -1,0 +1,9 @@
+#container { 
+    border: 1px solid #999;
+}
+.card {
+    border: 1px solid #ccc;
+    margin: 16px;
+    padding: 16px;
+    font-size: 1.5rem;
+}
