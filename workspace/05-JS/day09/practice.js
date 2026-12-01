@@ -11,7 +11,7 @@
 
 // 여러 곳에서 쓸 「기다리기」입니다 (그대로 두세요)
 function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+    return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 // ── 🔴 뼈대 (그대로 두고, 각 함수 «안»을 채우세요) ─────────
@@ -49,10 +49,10 @@ Promise.resolve().then(() => order.push("B"));  // 약속(비동기 처리)
 order.push("D");                                // 동기 처리
 
 setTimeout(() => {
-  console.log("[1]", order.join(", "));
-  // 동기 처리 → 약속 → 타이머/이벤트
+    console.log("[1]", order.join(", "));
+    // 동기 처리 → 약속 → 타이머/이벤트
 
-  step2();
+    step2();
 }, 20);
 
 
@@ -74,15 +74,15 @@ async function one() { return 1; }
 const received = one();
 
 async function step2() {
-  received.then((value) => console.log("value = " + value));
-  // → Promise 로 받아서 then 으로 따로 처리하는 것이 가능하다.
+    received.then((value) => console.log("value = " + value));
+    // → Promise 로 받아서 then 으로 따로 처리하는 것이 가능하다.
 
-  const awaited = await one();
-  console.log("[2]", received instanceof Promise, awaited);
-  // true = received 에는 Promise 가 저장되어있다.
-  // 1 = one 의 약속을 지킨 다음 반환되는 값을 저장하고 있다.
+    const awaited = await one();
+    console.log("[2]", received instanceof Promise, awaited);
+    // true = received 에는 Promise 가 저장되어있다.
+    // 1 = one 의 약속을 지킨 다음 반환되는 값을 저장하고 있다.
 
-  await step3();
+    await step3();
 }
 
 
@@ -95,13 +95,13 @@ async function step2() {
 //  🔴 오류가 납니까? 안 납니다. 그게 무서운 점입니다.
 //  출력 형식:  [3] ? ?
 async function step3() {
-  const missingReturn = String(one());  // await 없이 작성
-  const properSort = await one();
+    const missingReturn = String(one());  // await 없이 작성
+    const properSort = await one();
 
-  console.log("[3]", missingReturn, properSort);
-  // → 당장 오류가 발생하지 않고, 나중에 오류가 발생할 수 있다.
+    console.log("[3]", missingReturn, properSort);
+    // → 당장 오류가 발생하지 않고, 나중에 오류가 발생할 수 있다.
 
-  await step4();
+    await step4();
 }
 
 
@@ -126,25 +126,25 @@ async function step3() {
 async function fail() { throw new Error("펑"); }
 
 async function step4() {
-  let result = "";
+    let result = "";
 
-  try {
-    const promise = fail(); // await 없이 작성
-    result += "try 무사히 종료";
-  } catch(e) {
-    result += "catch 에러 발생"
-  }
+    try {
+        const promise = fail(); // await 없이 작성
+        result += "try 무사히 종료";
+    } catch (e) {
+        result += "catch 에러 발생"
+    }
 
-  try {
-    await fail();
-    result += " / try2 무사히 종료";
-  } catch(e) {
-    // await 을 붙여야 예외 처리가 된다.
-    result += " / catch2 에러 발생";
-  }
+    try {
+        await fail();
+        result += " / try2 무사히 종료";
+    } catch (e) {
+        // await 을 붙여야 예외 처리가 된다.
+        result += " / catch2 에러 발생";
+    }
 
-  console.log("[4]", result);
-  await step5();
+    console.log("[4]", result);
+    await step5();
 }
 
 // ── [5] 🔴 forEach 는 안 기다립니다 — 4일차 그 forEach ─────
@@ -163,27 +163,27 @@ async function step4() {
 async function addItem(bucket, n) { await sleep(10); bucket.push(n); }
 
 async function step5() {
-  const a = [];
-  [1, 2, 3].forEach(async (n) => await addItem(a, n));
-  const afterForEacth = a.length;
+    const a = [];
+    [1, 2, 3].forEach(async (n) => await addItem(a, n));
+    const afterForEacth = a.length;
 
-  const b = [];
-  for(const n of [1, 2, 3]) await addItem(b, n);
-  const afterForOf = b.length;
+    const b = [];
+    for (const n of [1, 2, 3]) await addItem(b, n);
+    const afterForOf = b.length;
 
-  await sleep(50);
-  const forEachLater = a.length;
+    await sleep(50);
+    const forEachLater = a.length;
 
 
-  console.log("[5]", afterForEacth, afterForOf, forEachLater);
-  // 0 : 요소가 하나도 없다. 
-  //     → forEach 는 "약속만 하고" 그냥 지나간다. = 아무것도 돌려주지 않는다.
-  // 3 : 요소가 3개 있다.
-  //     → for-of 문은 각 약속마다 기다려준다.
-  // 3 : 요소가 3개 있다.
-  //     → sleep 이후에는 a 에 모든 요소가 저장된 이후다.
+    console.log("[5]", afterForEacth, afterForOf, forEachLater);
+    // 0 : 요소가 하나도 없다. 
+    //     → forEach 는 "약속만 하고" 그냥 지나간다. = 아무것도 돌려주지 않는다.
+    // 3 : 요소가 3개 있다.
+    //     → for-of 문은 각 약속마다 기다려준다.
+    // 3 : 요소가 3개 있다.
+    //     → sleep 이후에는 a 에 모든 요소가 저장된 이후다.
 
-  await step6();
+    await step6();
 }
 
 
@@ -203,25 +203,25 @@ async function step5() {
 //  출력 형식:  [6] ??? ???
 
 function delayed(ms, name, bucket) {
-  return sleep(ms).then(() => { 
-    bucket.push(name); 
-    return name; 
-  });
+    return sleep(ms).then(() => {
+        bucket.push(name);
+        return name;
+    });
 }
 
 async function step6() {
-  const fisnishOrder = [];
-  // await delayed(3000, "A", fisnishOrder);
-  // await delayed(3000, "B", fisnishOrder);
-  // await delayed(3000, "C", fisnishOrder);
-  const result = await Promise.all([
-    await delayed(1000, "가", fisnishOrder),
-    await delayed(1000, "나", fisnishOrder),
-    await delayed(1000, "다", fisnishOrder)
-  ]);
-  console.log("[6]", fisnishOrder.join(", "), "/", result.join(", "));
+    const fisnishOrder = [];
+    // await delayed(3000, "A", fisnishOrder);
+    // await delayed(3000, "B", fisnishOrder);
+    // await delayed(3000, "C", fisnishOrder);
+    const result = await Promise.all([
+        await delayed(1000, "가", fisnishOrder),
+        await delayed(1000, "나", fisnishOrder),
+        await delayed(1000, "다", fisnishOrder)
+    ]);
+    console.log("[6]", fisnishOrder.join(", "), "/", result.join(", "));
 
-  await step7();
+    await step7();
 }
 
 // ── ★[7] 서버에서 받아오는 흉내 ────────────────────────────
@@ -250,29 +250,29 @@ async function step6() {
 //     기다리는 동안 화면이 비어 있으면 사용자는 고장 났다고 생각합니다.
 
 function getArticles() {
-  return sleep(30).then(() => [
-    { title: "여야 예산안 놓고 공방", views: 3562 },
-    { title: "미술관 전시 개막",     views: 12217 },
-    { title: "국가대표 결승 진출",   views: null }
-  ]);
+    return sleep(30).then(() => [
+        { title: "여야 예산안 놓고 공방", views: 3562 },
+        { title: "미술관 전시 개막", views: 12217 },
+        { title: "국가대표 결승 진출", views: null }
+    ]);
 }
 
 async function step7() {
-  let state = "불러오는 중...";
-  const beforeLoad = state;
+    let state = "불러오는 중...";
+    const beforeLoad = state;
 
-  try {
-    const rows = await getArticles();
-    state = rows.length + "건";
+    try {
+        const rows = await getArticles();
+        state = rows.length + "건";
 
-    const withViews = rows.filter((r) => r.views != null);
-    const total = withViews.reduce((acc, r) => acc + r.views, 0);
-    const average = (total / withViews.length);
+        const withViews = rows.filter((r) => r.views != null);
+        const total = withViews.reduce((acc, r) => acc + r.views, 0);
+        const average = (total / withViews.length);
 
-    console.log("[7]", beforeLoad, state, total, average);
+        console.log("[7]", beforeLoad, state, total, average);
 
-  } catch(e) {
-    
-  }
+    } catch (e) {
+
+    }
 
 }
