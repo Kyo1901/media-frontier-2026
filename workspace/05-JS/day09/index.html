@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>실습 ⑧ — 서버에서 받아오기</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="practice.js" defer></script>
+</head>
+<body>
+
+<div class="page">
+
+<header class="site-header">뉴스</header>
+
+<main class="content">
+
+  <h1>인기 기사</h1>
+
+  <!-- 🔴 목록이 «비어 있습니다». 3과목 4일차에 requests 로 받았을 때
+       카드가 0개였던 그 화면입니다 — 오늘은 채우는 쪽에 섭니다. -->
+  <p id="msg" class="msg">불러오는 중…</p>
+
+  <ul id="list"></ul>
+
+  <p id="stat" class="stat"></p>
+
+</main>
+
+</div>
+
+</body>
+</html>
