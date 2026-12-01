@@ -64,4 +64,29 @@ async function run() {
     }
 }
 
-run();
+// run();
+
+async function run2() {
+    try {
+        // const popularRes = await fetch("popular.json");
+        // const sectionsRes = await fetch("sections.json");
+
+        // const popular = await popularRes.json();
+        // const sections = await sectionsRes.json();
+        // 위 과정들을 순차적으로 수행하기 때문에 완료 시간이 길다.
+
+        // 두 json 파일을 동시에 읽어들여서 json 으로 반환
+        const [popular, sections] = await Promise.all([
+            fetch("popular.json").then((r) => r.json()),
+            fetch("sections.json").then((r) => r.json()),
+        ]);
+
+        console.log(popular);
+        console.log(sections);
+    } catch (e) {
+        msg.innerText = "파일을 불러오지 못했습니다.";
+        msg.classList.add("error");
+    }
+}
+
+run2();
