@@ -144,6 +144,7 @@ async function step4() {
   }
 
   console.log("[4]", result);
+  await step5();
 }
 
 // ── [5] 🔴 forEach 는 안 기다립니다 — 4일차 그 forEach ─────
@@ -159,7 +160,31 @@ async function step4() {
 //     그래서 «기다릴 수가 없습니다». 셋을 종이에 적어 보세요.
 //  출력 형식:  [5] ? ? ?
 
-// ← 여기
+async function addItem(bucket, n) { await sleep(10); bucket.push(n); }
+
+async function step5() {
+  const a = [];
+  [1, 2, 3].forEach(async (n) => await addItem(a, n));
+  const afterForEacth = a.length;
+
+  const b = [];
+  for(const n of [1, 2, 3]) await addItem(b, n);
+  const afterForOf = b.length;
+
+  await sleep(50);
+  const forEachLater = a.length;
+
+
+  console.log("[5]", afterForEacth, afterForOf, forEachLater);
+  // 0 : 요소가 하나도 없다. 
+  //     → forEach 는 "약속만 하고" 그냥 지나간다. = 아무것도 돌려주지 않는다.
+  // 3 : 요소가 3개 있다.
+  //     → for-of 문은 각 약속마다 기다려준다.
+  // 3 : 요소가 3개 있다.
+  //     → sleep 이후에는 a 에 모든 요소가 저장된 이후다.
+
+  await step6();
+}
 
 
 // ── [6] 하나씩 vs 한꺼번에 ─────────────────────────────────
@@ -177,8 +202,27 @@ async function step4() {
 //  🔴 둘이 다릅니다. 왜 다른지 생각해 보세요.
 //  출력 형식:  [6] ??? ???
 
-// ← 여기
+function delayed(ms, name, bucket) {
+  return sleep(ms).then(() => { 
+    bucket.push(name); 
+    return name; 
+  });
+}
 
+async function step6() {
+  const fisnishOrder = [];
+  // await delayed(3000, "A", fisnishOrder);
+  // await delayed(3000, "B", fisnishOrder);
+  // await delayed(3000, "C", fisnishOrder);
+  const result = await Promise.all([
+    await delayed(1000, "가", fisnishOrder),
+    await delayed(1000, "나", fisnishOrder),
+    await delayed(1000, "다", fisnishOrder)
+  ]);
+  console.log("[6]", fisnishOrder.join(", "), "/", result.join(", "));
+
+  await step7();
+}
 
 // ── ★[7] 서버에서 받아오는 흉내 ────────────────────────────
 //  🔴 진짜 fetch 는 «내일»입니다. 오늘은 setTimeout 으로 흉내 냅니다.
@@ -205,4 +249,30 @@ async function step4() {
 //  🔴 「불러오는 중」을 «먼저» 보여주는 것이 요점입니다.
 //     기다리는 동안 화면이 비어 있으면 사용자는 고장 났다고 생각합니다.
 
-// ← 여기
+function getArticles() {
+  return sleep(30).then(() => [
+    { title: "여야 예산안 놓고 공방", views: 3562 },
+    { title: "미술관 전시 개막",     views: 12217 },
+    { title: "국가대표 결승 진출",   views: null }
+  ]);
+}
+
+async function step7() {
+  let state = "불러오는 중...";
+  const beforeLoad = state;
+
+  try {
+    const rows = await getArticles();
+    state = rows.length + "건";
+
+    const withViews = rows.filter((r) => r.views != null);
+    const total = withViews.reduce((acc, r) => acc + r.views, 0);
+    const average = (total / withViews.length);
+
+    console.log("[7]", beforeLoad, state, total, average);
+
+  } catch(e) {
+    
+  }
+
+}
