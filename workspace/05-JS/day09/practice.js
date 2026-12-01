@@ -272,7 +272,6 @@ async function step7() {
         console.log("[7]", beforeLoad, state, total, average);
 
     } catch (e) {
-
+        console.log("[7] Error: " + e);
     }
-
 }
