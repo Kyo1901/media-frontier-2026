@@ -1,7 +1,3 @@
-import { useState } from "react";
-import heroImg from "./assets/hero.png";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
 import "./App.css";
 import NewsCard from "./NewsCard";
 
@@ -25,8 +21,8 @@ function App() {
     );
     */
 
-    const sectionTitle = "사회";
-    const url = "article1.html";
+    // const sectionTitle = "사회";
+    // const url = "article1.html";
 
     return (
         /*
@@ -115,7 +111,7 @@ function App() {
         */
 
         // NewsCard.jsx 를 임포트하고 컴포넌트를 사용하여 화면에 그린다.
-        //  → 구조가 반복되는 경우 = 카드, 뱃지, ... 
+        //  → 구조가 반복되는 경우 = 카드, 뱃지, ...
         //  → 영역의 이름이 붙여질 수 있는 경우 = 검색창, 목록, ...
         //  → 상태 또는 상황에 따라 내용 또는 구조가 바뀌는 경우
         <>
