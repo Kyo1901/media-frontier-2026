@@ -24,6 +24,9 @@ function App() {
     );
     */
 
+    const sectionTitle = "사회";
+    const url = "article1.html";
+
     return (
         /*
         div 태그로 하나의 영역을 반환
@@ -53,6 +56,7 @@ function App() {
         //  → JSX 에서는 속성명을 JavaScript 식별자 방식(= 카멜케이싱)으로 작성
         //     → tabIndex, autoPlay, className, ...
         //  → 단, data- 와 aria- 로 시작하는 속성은 하이픈(-)을 포함한 속성으로 지정이 가능
+        /*
         <>
             <h1 className="card">뉴스 기사 목록</h1>
             <p>
@@ -60,6 +64,22 @@ function App() {
                 <br />
                 나중에 뉴스 카드가 표시될 예정입니다.
             </p>
+        </>
+        */
+
+        // HTML 내부에서 중괄호를 이용할 경우 JavaScript 코드를 삽입
+        //  → 변수 식별자 또는 연산식을 작성
+        //  → 속성 값으로 삽입할 때는 따옴표 없이 중괄호만 작성
+        //     - 따옴표는 문자 그대로 설정이 되어버린다.
+        //     - href="{url}"  → 잘못된 방식
+        //     - href={url}    → 올바른 방식
+        <>
+            <h1>뉴스 기사 목록</h1>
+            <h2>{sectionTitle}</h2>
+            <h2>{100 + 200}</h2>
+            <h2>{true}</h2>
+            <h2>{[1, 2, 3, 4]}</h2>
+            <a href={url}>여야 예산안 놓고 공방</a>
         </>
     );
 }
