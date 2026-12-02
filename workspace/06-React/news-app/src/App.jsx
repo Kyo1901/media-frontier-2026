@@ -3,6 +3,7 @@ import heroImg from "./assets/hero.png";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import "./App.css";
+import NewsCard from "./NewsCard";
 
 // App 컴포넌트
 //  - 컴포넌트는 첫 문자부터 대문자로 작성
@@ -90,9 +91,12 @@ function App() {
         </>
         */
 
+        /*
+        우리가 완성해야할 HTML 구조
+         → .card 는 여러 장 만들어야하고
+           상태(상황)에 따라 값이 바뀐다.
         <>
             <h1>뉴스 목록</h1>
-
             <ul>
                 <li className="card">
                     <span className="badge">정치</span>
@@ -108,7 +112,43 @@ function App() {
                 </li>
             </ul>
         </>
+        */
+
+        // NewsCard.jsx 를 임포트하고 컴포넌트를 사용하여 화면에 그린다.
+        //  → 구조가 반복되는 경우 = 카드, 뱃지, ... 
+        //  → 영역의 이름이 붙여질 수 있는 경우 = 검색창, 목록, ...
+        //  → 상태 또는 상황에 따라 내용 또는 구조가 바뀌는 경우
+        <>
+            <h1>뉴스 목록</h1>
+            <ul>
+                <NewsCard />
+            </ul>
+        </>
     );
 }
+
+// 컴포넌트 = 하나의 영역 = 하나의 UI 또는 위젯
+//  → 컴포넌트를 반환하는 함수의 이름은 대문자로 시작
+//  → HTML 코드 내에서 태그 형식으로 작성
+//  → 컴포넌트는 하나의 파일로 작성하는 것을 권장
+//     → src/NewsCard.jsx
+/*
+function NewsCard() {
+    return (
+        <li className="card">
+            <span className="badge">정치</span>
+            <a href="article1.html">여야 예산안 놓고 공방</a>
+            <dl>
+                <dt>기자</dt>
+                <dd>조채원</dd>
+                <dt>발행</dt>
+                <dd>2026-04-01 10:30</dd>
+                <dt>조회</dt>
+                <dd>3,357</dd>
+            </dl>
+        </li>
+    );
+}
+*/
 
 export default App;
