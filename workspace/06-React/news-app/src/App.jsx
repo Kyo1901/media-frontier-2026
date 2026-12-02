@@ -47,8 +47,14 @@ function App() {
         // JSX 에서는 끝태그가 없는 기존 태그들(br, hr, img, input, ...)을 작성할 때
         // 태그이름 뒤에 '/' 가 있어야한다.
         //  → <br/>, <img/>, <input/>
+        // JavaScript 와 HTML 을 동시에 작성하기 때문에 식별자에서 충돌이 발생할 수 있다.
+        //  → class 는 JavaScript 에서도 사용되는 키워드이기 때문에
+        //    class 속성을 설정하려면 className 속성을 사용
+        //  → JSX 에서는 속성명을 JavaScript 식별자 방식(= 카멜케이싱)으로 작성
+        //     → tabIndex, autoPlay, className, ...
+        //  → 단, data- 와 aria- 로 시작하는 속성은 하이픈(-)을 포함한 속성으로 지정이 가능
         <>
-            <h1>뉴스 기사 목록</h1>
+            <h1 className="card">뉴스 기사 목록</h1>
             <p>
                 아직 개발 중입니다.
                 <br />
