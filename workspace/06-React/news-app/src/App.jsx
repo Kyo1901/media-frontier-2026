@@ -1,122 +1,61 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import heroImg from "./assets/hero.png";
+import reactLogo from "./assets/react.svg";
+import viteLogo from "./assets/vite.svg";
+import "./App.css";
 
+// App 컴포넌트
+//  - 컴포넌트는 첫 문자부터 대문자로 작성
+//     ex) Navigation, NewCard, ...
+//  - 상태 관리하는 JSX 와 컴포넌트 JSX를 구분하기 쉬워진다.
+//  - #root 에 그려지는 맨 처음 실행되는 컴포넌트로
+//    루트 컴포넌트로 불리기도 한다.
 function App() {
-  const [count, setCount] = useState(0)
+    // return 통해서 화면을 그릴 HTML 형식의 코드를 반환.
+    //  - 단, 복잡한 구조이거나, 두 줄 이상인 경우 반드시 소괄호를 작성
+    //  - 영역을 반환할 때는 무조건 하나의 영역으로 만들어서 반환이 되어야한다.
+    //     컴포넌트 = 하나의 영역 = UI, 위젯
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+    /*
+    h1 과 p 가 각각 분리된 상태로 반환되려하기 때문에 오류가 발생
+    return (
+      <h1>뉴스 기사 목록</h1>
+      <p>아직 개발중입니다.</p>
+    );
+    */
+
+    return (
+        /*
+        div 태그로 하나의 영역을 반환
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+            <h1>뉴스 기사 목록</h1>
+            <p>아직 개발중입니다.</p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        */
 
-      <div className="ticks"></div>
+        // 태그 이름을 생략하여 하나의 영역을 반환
+        //  → 빈 태그는 그려질 때 사라진다.
+        //  → 화면에서는 깊이가 증가하지 않는다.
+        //  → HTML 속성, 크기, 간격, 배경 등 설정이 불가능
+        /*
+        <>
+            <h1>뉴스 기사 목록</h1>
+            <p>아직 개발중입니다.</p>
+        </>
+        */
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        // JSX 에서는 끝태그가 없는 기존 태그들(br, hr, img, input, ...)을 작성할 때
+        // 태그이름 뒤에 '/' 가 있어야한다.
+        //  → <br/>, <img/>, <input/>
+        <>
+            <h1>뉴스 기사 목록</h1>
+            <p>
+                아직 개발 중입니다.
+                <br />
+                나중에 뉴스 카드가 표시될 예정입니다.
+            </p>
+        </>
+    );
 }
 
-export default App
+export default App;
