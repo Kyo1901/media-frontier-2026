@@ -1,3 +1,9 @@
+// <NewsCard article={article} /> 로 전달받은 경우
+//  → props.article 로 전달
+// function NewsCard({ article })
+
+// <NewsCard {...article} /> → <NewsCard title="~" reporter="~" views=~ />
+// → props.title, props.reporter, props.views
 function NewsCard({ reporter, views }) {
     // const reporter = "조채원";
     // const views = 3562;
@@ -7,6 +13,7 @@ function NewsCard({ reporter, views }) {
     //    각 변수에 저장하기 위한 수단
     // console.log(props);
     // const { reporter, views } = props;
+
     const section = "정치";
     return (
         <li className="card">

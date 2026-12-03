@@ -17,6 +17,19 @@ function App() {
 
     // HTML 내에 JS 표현식 및 데이터를 삽입하기 위해 중괄호를 작성
     //  → 조건문, 반복문 등을 사용할 수 없다.
+
+    // 기사 하나의 정보를 하나의 객체로 저장
+    const article1 = {
+        title: "여야 예산안 놓고 공방",
+        reporter: "조채원",
+        views: 3562,
+        readed: true,
+    };
+
+    // 아래 기사 정보도 화면에 표시되도록 작성
+    // "반도체 정책 발표에 촉각", "장지민", 5159
+    // "K리그 결승 진출", "김예은", 847
+
     return (
         <>
             <Header />
@@ -25,12 +38,17 @@ function App() {
                 {/* → jsx("newsCard", {}) → 소문자로 시작하면 문자열로 처리한다. */}
                 {/* → <newscard></newscard> 인 빈 태그가 그려진다. */}
 
-                <NewsCard reporter="조채원" views={3562} />
+                {/* <NewsCard reporter="조채원" views={3562} /> */}
                 {/* → jsx(NewsCard, {}) → 대문자로 해야 컴포넌트로 처리한다. */}
                 {/* → NewsCard() 의 반환된 JSX 코드로 그려진다. */}
-                <NewsCard />
-                <NewsCard />
-                <NewsCard />
+
+                {/* <NewsCard reporter={article.reporter} views={article.views} /> */}
+
+                {/* article 객체를 통째로 전달 */}
+                {/* <NewsCard article={article} /> */}
+
+                {/* article 객체를 풀어서 전달 */}
+                <NewsCard {...article1} />
             </ul>
         </>
     );
