@@ -21,7 +21,12 @@ function App() {
         <>
             <Header />
             <ul>
+                <newsCard />
+                {/* → jsx("newsCard", {}) → 소문자로 시작하면 문자열로 처리한다. */}
+                {/* → <newscard></newscard> 인 빈 태그가 그려진다. */}
                 <NewsCard />
+                {/* → jsx(NewsCard, {}) → 대문자로 해야 컴포넌트로 처리한다. */}
+                {/* → NewsCard() 의 반환된 JSX 코드로 그려진다. */}
                 <NewsCard />
                 <NewsCard />
                 <NewsCard />
