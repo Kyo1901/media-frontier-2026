@@ -44,6 +44,11 @@ function App() {
         section: "스포츠",
         published: "2026-04-02 12:06",
     };
+    // → 인기 등급(인기 or 보통) 정보는 App 에서 다뤄도 되고
+    //   NewsCard 에서도 다뤄도 된다.
+    //    - App → 인기 등급을 App 에서 관리 → 다른 컴포넌트에서도 사용이 가능
+    //    - NewsCard → 인기 등급을 NewsCard 에서 관리 → 카드에 대한 데이터를 집중 관리
+
     return (
         <>
             <Header />
