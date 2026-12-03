@@ -4,9 +4,10 @@
 
 // <NewsCard {...article} /> → <NewsCard title="~" reporter="~" views=~ />
 // → props.title, props.reporter, props.views
-function NewsCard({ title, reporter, views }) {
+function NewsCard({ title, section, reporter, published, views }) {
     // const reporter = "조채원";
     // const views = 3562;
+    // const section = "정치";
 
     // 구조 분해
     //  - 다수의 값을 가진 배열이나 객체의 요소를
@@ -14,7 +15,6 @@ function NewsCard({ title, reporter, views }) {
     // console.log(props);
     // const { reporter, views } = props;
 
-    const section = "정치";
     return (
         <li className="card">
             <span className="badge">{section}</span>
@@ -24,7 +24,7 @@ function NewsCard({ title, reporter, views }) {
                 <dt>기자</dt>
                 <dd>{reporter}</dd>
                 <dt>발행</dt>
-                <dd>2026-04-01 10:30</dd>
+                <dd>{published}</dd>
                 <dt>조회</dt>
                 <dd>{views ? views.toLocaleString() : " - "}</dd>
             </dl>
