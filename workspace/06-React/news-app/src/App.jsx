@@ -5,6 +5,7 @@
 
 // Header.jsx 파일의 Header 함수를 불러오기
 import Header from "./Header.jsx";
+import NewsCard from "./NewsCard.jsx";
 
 function App() {
     // 여러 줄의 HTML 코드를 작성하려면 소괄호를 작성
@@ -40,8 +41,9 @@ function App() {
 // }
 // → Header.jsx 로 분리
 
-function NewsCard() {
-    return <li className="card">...</li>;
-}
+// function NewsCard() {
+//     return <li className="card">...</li>;
+// }
+// → NewsCard.jsx 로 분리
 
 export default App;
