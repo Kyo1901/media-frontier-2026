@@ -23,13 +23,21 @@ function App() {
         title: "여야 예산안 놓고 공방",
         reporter: "조채원",
         views: 3562,
-        readed: true,
     };
 
     // 아래 기사 정보도 화면에 표시되도록 작성
     // "반도체 정책 발표에 촉각", "장지민", 5159
     // "K리그 결승 진출", "김예은", 847
-
+    const article2 = {
+        title: "반도체 정책 발표에 촉각",
+        reporter: "장지민",
+        views: 5159,
+    };
+    const article3 = {
+        title: "K리그 결승 진출",
+        reporter: "김예은",
+        views: 847,
+    };
     return (
         <>
             <Header />
@@ -49,6 +57,10 @@ function App() {
 
                 {/* article 객체를 풀어서 전달 */}
                 <NewsCard {...article1} />
+
+                <NewsCard {...article2} />
+
+                <NewsCard {...article3} />
             </ul>
         </>
     );

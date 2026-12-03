@@ -4,7 +4,7 @@
 
 // <NewsCard {...article} /> → <NewsCard title="~" reporter="~" views=~ />
 // → props.title, props.reporter, props.views
-function NewsCard({ reporter, views }) {
+function NewsCard({ title, reporter, views }) {
     // const reporter = "조채원";
     // const views = 3562;
 
@@ -19,7 +19,7 @@ function NewsCard({ reporter, views }) {
         <li className="card">
             <span className="badge">{section}</span>
             <span className="hot">{views > 3000 ? "인기" : "보통"}</span>
-            <a href="article.html">여야 예산안 놓고 공방</a>
+            <a href="article.html">{title}</a>
             <dl>
                 <dt>기자</dt>
                 <dd>{reporter}</dd>
