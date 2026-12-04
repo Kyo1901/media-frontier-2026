@@ -23,6 +23,7 @@ function App() {
         section: "스포츠",
         published: "2026-04-02 12:06",
     };
+
     return (
         <>
             <Header />
@@ -31,8 +32,28 @@ function App() {
                 <NewsCard {...article2} />
                 <NewsCard {...article3} />
             </ul>
+            <hr />
+            <button onClick={sayHi}>안녕!</button>
+            {/* <button onClick={sayHi()}>안녕!</button> */}
+            {/* → 소괄호를 이용할 경우 함수를 바로 호출하기 때문에 */}
+            {/*   이벤트 연결이 되지 않는다. */}
+            {/* → 함수를 호출한 뒤 결과 값이 없기 때문에 */}
+            {/*   버튼을 클릭해도 아무 반응이 없다. */}
+
+            {/* 화살표 함수를 이용하여 함수의 코드를 바로 전달 */}
+            <button
+                onClick={() => {
+                    alert("반갑습니다.");
+                }}
+            >
+                반갑습니다!
+            </button>
         </>
     );
+}
+
+function sayHi() {
+    alert("안녕!");
 }
 
 export default App;

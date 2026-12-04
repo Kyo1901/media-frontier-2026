@@ -12,6 +12,7 @@ function NewsCard({ title, section, reporter, published, views }) {
                 <dt>조회</dt>
                 <dd>{views ? views.toLocaleString() : " - "}</dd>
             </dl>
+            <button onClick={() => console.log(title)}>읽음 여부</button>
         </li>
     );
 }
