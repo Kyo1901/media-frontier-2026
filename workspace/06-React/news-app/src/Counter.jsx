@@ -19,9 +19,23 @@ function Counter() {
 
     // 변수 count 를 증가시키는 함수
     function increase() {
-        setCount(count + 1);
+        // setCount(count + 1);
+        // setCount(count + 1);
+        // → 한 번에 setCount() 를 두번 호출하면
+        //   2가 증가하는 것이 아닌 1만 증가
+        // → count 를 반영하고 다시 랜더링하는 과정을 따로 수행하는 것이기 때문에
+        //   다음 count 가 이전 값을 사용하게 된다.
+
         console.log("Count: " + count);
+
+        setCount((x) => x + 1);
+        // setCount((x) => x + 1);
+        // → 기존 count 값을 사용하는 것이 아닌
+        //   React 가 기억하고 있는 직전 값을 받아서 사용한다.
+        // → React 에서 직전 값을 화살표 함수로 연산하여 반영하고 그리기 때문에
+        //   호출한 횟수만큼 적용된다.
     }
+
     function decrease() {
         setCount(count - 1);
         console.log("Count: " + count);
