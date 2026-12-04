@@ -1,3 +1,4 @@
+import Counter from "./Counter.jsx";
 import Header from "./Header.jsx";
 import NewsCard from "./NewsCard.jsx";
 
@@ -33,7 +34,8 @@ function App() {
                 <NewsCard {...article3} />
             </ul>
             <hr />
-            <button onClick={sayHi}>안녕!</button>
+
+            {/* <button onClick={sayHi}>안녕!</button> */}
             {/* <button onClick={sayHi()}>안녕!</button> */}
             {/* → 소괄호를 이용할 경우 함수를 바로 호출하기 때문에 */}
             {/*   이벤트 연결이 되지 않는다. */}
@@ -41,19 +43,22 @@ function App() {
             {/*   버튼을 클릭해도 아무 반응이 없다. */}
 
             {/* 화살표 함수를 이용하여 함수의 코드를 바로 전달 */}
-            <button
+            {/* <button
                 onClick={() => {
                     alert("반갑습니다.");
                 }}
             >
                 반갑습니다!
-            </button>
+            </button> */}
+
+            {/* 카운트가 증가하는 버튼 */}
+            <Counter />
         </>
     );
 }
 
-function sayHi() {
-    alert("안녕!");
-}
+// function sayHi() {
+//     alert("안녕!");
+// }
 
 export default App;
