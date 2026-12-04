@@ -1,4 +1,4 @@
-function NewsCard({ title, section, reporter, published, views }) {
+function NewsCard({ title, section, reporter, published, views, onRead }) {
     return (
         <li className="card">
             <span className="badge">{section}</span>
@@ -12,7 +12,7 @@ function NewsCard({ title, section, reporter, published, views }) {
                 <dt>조회</dt>
                 <dd>{views ? views.toLocaleString() : " - "}</dd>
             </dl>
-            <button onClick={() => console.log(title)}>읽음 여부</button>
+            <button onClick={onRead}>읽음</button>
         </li>
     );
 }

@@ -1,8 +1,11 @@
+import {useState} from "react";
 import Counter from "./Counter.jsx";
 import Header from "./Header.jsx";
 import NewsCard from "./NewsCard.jsx";
 
 function App() {
+    const [readCount, setReadCount] = useState(0);
+
     const article1 = {
         title: "여야 예산안 놓고 공방",
         reporter: "조채원",
@@ -25,13 +28,15 @@ function App() {
         published: "2026-04-02 12:06",
     };
 
+
+
     return (
         <>
-            <Header />
+            <Header readCount={readCount}/>
             <ul>
-                <NewsCard {...article1} />
-                <NewsCard {...article2} />
-                <NewsCard {...article3} />
+                <NewsCard {...article1} onRead={() => setReadCount(x => x + 1)} />
+                <NewsCard {...article2} onRead={() => setReadCount(x => x + 1)}/>
+                <NewsCard {...article3} onRead={() => setReadCount(x => x + 1)}/>
             </ul>
             <hr />
 
@@ -52,7 +57,7 @@ function App() {
             </button> */}
 
             {/* 카운트가 증가하는 버튼 */}
-            <Counter />
+            {/* <Counter /> */}
         </>
     );
 }
