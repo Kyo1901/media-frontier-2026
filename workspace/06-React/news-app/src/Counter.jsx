@@ -22,11 +22,21 @@ function Counter() {
         setCount(count + 1);
         console.log("Count: " + count);
     }
+    function decrease() {
+        setCount(count - 1);
+        console.log("Count: " + count);
+    }
 
+
+    // 카운트를 1 증가하는 버튼 : Count 증가: ~
+    // 카운트를 1 감소하는 버튼 : Count 감소: ~
+    // 카운트를 0 으로 초기화하는 버튼 : Count 초기화: 0
     return (
-        <button onClick={increase}>
-            Count: {count}
-        </button>
+        <>
+            <button onClick={increase}>Count 증가: {count}</button>
+            <button onClick={decrease}>Count 감소: {count}</button>
+            <button onClick={() => setCount(0)}>Count 초기화: {count}</button>
+        </>
     );
 }
 
