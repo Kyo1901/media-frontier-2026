@@ -1,5 +1,4 @@
 import {useState} from "react";
-import Counter from "./Counter.jsx";
 import Header from "./Header.jsx";
 import NewsCard from "./NewsCard.jsx";
 

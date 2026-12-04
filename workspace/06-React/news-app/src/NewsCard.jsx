@@ -1,4 +1,11 @@
+import {useState} from 'react';
+
 function NewsCard({ title, section, reporter, published, views, onRead }) {
+    // 해당 뉴스 카드의 읽음 여부
+    //  - 기본 상태 = 안읽음
+    const [isRead, setIsRead] = useState(false);
+
+
     return (
         <li className="card">
             <span className="badge">{section}</span>
@@ -12,7 +19,7 @@ function NewsCard({ title, section, reporter, published, views, onRead }) {
                 <dt>조회</dt>
                 <dd>{views ? views.toLocaleString() : " - "}</dd>
             </dl>
-            <button onClick={onRead}>읽음</button>
+            <button onClick={onRead}>{isRead?"읽음":"안읽음"}</button>
         </li>
     );
 }
