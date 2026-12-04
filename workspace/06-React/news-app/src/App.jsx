@@ -34,7 +34,7 @@ function App() {
         <>
             <Header readCount={readCount}/>
             <ul>
-                <NewsCard {...article1} onRead={() => setReadCount(x => x + 1)} />
+                <NewsCard {...article1} onRead={() => setReadCount(x => x + 1)}/>
                 <NewsCard {...article2} onRead={() => setReadCount(x => x + 1)}/>
                 <NewsCard {...article3} onRead={() => setReadCount(x => x + 1)}/>
             </ul>
