@@ -4,6 +4,7 @@ import NewsCard from "./NewsCard.jsx";
 
 function App() {
     const [readCount, setReadCount] = useState(0);
+    const notify = (delta) => setReadCount((x) => x + delta);
 
     const article1 = {
         title: "여야 예산안 놓고 공방",
@@ -27,15 +28,13 @@ function App() {
         published: "2026-04-02 12:06",
     };
 
-
-
     return (
         <>
             <Header readCount={readCount}/>
             <ul>
-                <NewsCard {...article1} onRead={() => setReadCount(x => x + 1)}/>
-                <NewsCard {...article2} onRead={() => setReadCount(x => x + 1)}/>
-                <NewsCard {...article3} onRead={() => setReadCount(x => x + 1)}/>
+                <NewsCard {...article1} onRead={notify}/>
+                <NewsCard {...article2} onRead={notify}/>
+                <NewsCard {...article3} onRead={notify}/>
             </ul>
             <hr />
 
