@@ -31,7 +31,10 @@ function App() {
                     //  - index 와 같은 순번은 key 로 사용하지 않는다.
                     // articles.map(a => <li key={a.id}>{a.title}</li>)
                     // articles.map(a => <NewsCard key={a.id} {...a} onRead={notify} />)
-                    matched.map(a => <NewsCard key={a.id} {...a} onRead={notify} />)
+                    // matched.map(a => <NewsCard key={a.id} {...a} onRead={notify} />)
+                    matched.length === 0
+                        ? <li className="empty">기사가 없습니다.</li>
+                        : matched.map(a => <NewsCard key={a.id} {...a} onRead={notify} />)
                 }
             </ul>
             <hr />
