@@ -14,12 +14,19 @@ function App() {
     
     // popularOnly 의 상태에 따라 출력할 배열을 선택
     //  → filter: 배열에서 원하는 요소만 선택하여 배열로 생성
-    const matched = popularOnly ? articles.filter(a => a.views > 3000) : articles;
+    //  → sort: 배열의 요소를 비교하여 정렬 = 원본을 수정
+
+    // 조회수 내림차순으로 정렬
+    const sorted = [...articles].sort((a, b) => b.views - a.views);
+    const matched = popularOnly ? sorted.filter(a => a.views > 3000) : sorted;
+    // → articles(전체 기사 목록) 
+    // → sorted(조회수 높은 순으로 정렬된 기사 목록) 
+    // → matched(화면에 표시할 기사 목록; 인기 기사 or 전체 기사)
 
 
     return (
         <>
-            <Header readCount={readCount} />
+            <Header readCount={readCount} visible={matched.length} total={articles.length}/>
             <button onClick={() => setPopularOnly(!popularOnly)}>
                 {popularOnly ? "전체 보기" : "인기만 보기"}
             </button>

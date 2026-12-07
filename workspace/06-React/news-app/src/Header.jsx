@@ -1,7 +1,7 @@
-function Header({readCount}) {
+function Header({readCount, visible, total}) {
     return (
         <header>
-            <h1>뉴스 목록 / 읽음 {readCount}</h1>
+            <h1>뉴스 목록 / 읽음 {readCount} / ({visible} / {total})</h1>
         </header>
     );
 }
