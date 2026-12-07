@@ -2,39 +2,25 @@ import {useState} from "react";
 import Header from "./Header.jsx";
 import NewsCard from "./NewsCard.jsx";
 
+// 실습할 기사 데이터
+import {articles} from "./articles.js"
+
 function App() {
     const [readCount, setReadCount] = useState(0);
     const notify = (delta) => setReadCount((x) => x + delta);
-
-    const article1 = {
-        title: "여야 예산안 놓고 공방",
-        reporter: "조채원",
-        views: 3562,
-        section: "정치",
-        published: "2026-04-01 10:30",
-    };
-    const article2 = {
-        title: "반도체 정책 발표에 촉각",
-        reporter: "장지민",
-        views: 5159,
-        section: "경제",
-        published: "2026-04-01 22:40",
-    };
-    const article3 = {
-        title: "K리그 결승 진출",
-        reporter: "김예은",
-        views: 847,
-        section: "스포츠",
-        published: "2026-04-02 12:06",
-    };
 
     return (
         <>
             <Header readCount={readCount}/>
             <ul>
-                <NewsCard {...article1} onRead={notify}/>
-                <NewsCard {...article2} onRead={notify}/>
-                <NewsCard {...article3} onRead={notify}/>
+                {
+                    // 배열의 map 을 통해 요소 하나씩 가져와서 HTML 요소로 생성
+                    //  - key 는 각 기사의 고유한 값을 설정
+                    //    → React 가 어느 카드가 유지되고 수정이 되었는지 판단
+                    //  - index 와 같은 순번은 key 로 사용하지 않는다.
+                    // articles.map(a => <li key={a.id}>{a.title}</li>)
+                    articles.map(a => <NewsCard key={a.id} title={a.title} />)
+                }
             </ul>
             <hr />
 
