@@ -1,6 +1,6 @@
 import {useState} from "react";
 import Header from "./Header.jsx";
-import NewsCard from "./NewsCard.jsx";
+import NewsList from "./NewsList.jsx";
 
 // 실습할 기사 데이터
 import {articles} from "./articles.js"
@@ -19,10 +19,11 @@ function App() {
 
     return (
         <>
-            <Header readCount={readCount}/>
+            <Header readCount={readCount} />
             <button onClick={() => setPopularOnly(!popularOnly)}>
-                {popularOnly? "전체 보기" : "인기만 보기"}
+                {popularOnly ? "전체 보기" : "인기만 보기"}
             </button>
+            {/* 
             <ul>
                 {
                     // 배열의 map 을 통해 요소 하나씩 가져와서 HTML 요소로 생성
@@ -37,7 +38,10 @@ function App() {
                         : matched.map(a => <NewsCard key={a.id} {...a} onRead={notify} />)
                 }
             </ul>
-            <hr />
+            */}
+
+            <NewsList articles={matched} onRead={notify}/>
+            
         </>
     );
 }
