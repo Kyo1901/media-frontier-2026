@@ -14,11 +14,19 @@ function NewsCard({ title, section, reporter, published, views, onRead }) {
         onRead(isRead ? -1 : 1);
         setIsRead(!isRead);
     }
+
+    // 조건이 길어지거나, 세 분기 이상인 경우 따로 조건문을 이용
+    // let label = views > 10000 ? "화제" : views > 3000 ? "인기" : "보통";
+
+    let label;
+    if (views > 10000) label = "화제";
+    else if(views > 3000) label = "인기";
+    else label = "보통";
     
     return (
         <li className={isRead ? "card read" : "card"}>
             <span className="badge">{section}</span>
-            <span className="hot">{views > 3000 ? "인기" : "보통"}</span>
+            <span className="hot">{label}</span>
             <a href="article.html">{title}</a>
             <dl>
                 <dt>기자</dt>
