@@ -48,14 +48,6 @@ function App() {
             */}
 
             <NewsList articles={matched} onRead={notify}/>
-            <hr />
-
-            {/* 조회수가 5000 이상인 기사만 출력 */}
-            <NewsList articles={articles.filter(a => a.views >= 5000)} onRead={notify}/>
-            <hr />
-
-            {/* 김예은 기자가 작성한 기사만 출력 */}
-            <NewsList articles={articles.filter(a => a.reporter === "김예은")} onRead={notify}/>
         </>
     );
 }
