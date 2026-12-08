@@ -12,13 +12,27 @@ function App() {
 
     // 입력된 검색을 다루기 위한 상태 변수
     const [search, setSearch] = useState("");
-   
-    const sorted = [...articles].sort((a, b) => b.views - a.views);
-    const matched = popularOnly ? sorted.filter(a => a.views > 3000) : sorted;
 
+    const sorted = [...articles].sort((a, b) => b.views - a.views);
+    // const matched = popularOnly ? sorted.filter(a => a.views > 3000) : sorted;
+
+    // 검색한 내용을 제목으로 포함하는 기사만 보이도록 검색 기능
+    //  → filter()를 통해 검색된 값이 제목에 포함된 기사를 탐색
+    //    "여야 예산안 놓고 공방".includes("공방") → true / false
+    const matched = sorted
+        .filter(a => search === "" || a.title.includes(search))
+        .filter(a => !popularOnly || a.views > 3000);
+        // → || 연산자는 단락 평가에 의해 좌측이 true 이면 우측은 수행하지 않고 true
+        // → 전체 기사(popularOnly:false)인 경우 조건식에 의해 true 가 되어 모두 선택
+        // → 인기 기사(popularOnly:true)인 경우 조건식에 의해 우측 조건에 따라 선택
+        
     return (
         <>
-            <Header readCount={readCount} visible={matched.length} total={articles.length}/>
+            <Header
+                readCount={readCount}
+                visible={matched.length}
+                total={articles.length}
+            />
 
             {/* 검색과 필터를 위한 입력 양식 */}
             <form>
@@ -28,30 +42,19 @@ function App() {
                 {/*  3. 상태변수 search 에 반영(setSearch(...) */}
                 {/*  4. React 가 search 의 상태가 바뀐 것을 감지하고  */}
                 {/*     수정된 부분들을 다시 랜더링하여 화면에 표시 */}
-                <input type="text" value={search} onChange={(e)=>setSearch(e.target.value)}/>
+                <input
+                    type="text"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="제목 검색"
+                />
             </form>
 
             <button onClick={() => setPopularOnly(!popularOnly)}>
                 {popularOnly ? "전체 보기" : "인기만 보기"}
             </button>
-            {/* 
-            <ul>
-                {
-                    // 배열의 map 을 통해 요소 하나씩 가져와서 HTML 요소로 생성
-                    //  - key 는 각 기사의 고유한 값을 설정
-                    //    → React 가 어느 카드가 유지되고 수정이 되었는지 판단
-                    //  - index 와 같은 순번은 key 로 사용하지 않는다.
-                    // articles.map(a => <li key={a.id}>{a.title}</li>)
-                    // articles.map(a => <NewsCard key={a.id} {...a} onRead={notify} />)
-                    // matched.map(a => <NewsCard key={a.id} {...a} onRead={notify} />)
-                    matched.length === 0
-                        ? <li className="empty">기사가 없습니다.</li>
-                        : matched.map(a => <NewsCard key={a.id} {...a} onRead={notify} />)
-                }
-            </ul>
-            */}
 
-            <NewsList articles={matched} onRead={notify}/>
+            <NewsList articles={matched} onRead={notify} />
         </>
     );
 }
