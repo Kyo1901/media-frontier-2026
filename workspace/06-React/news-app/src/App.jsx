@@ -9,24 +9,28 @@ function App() {
     const [readCount, setReadCount] = useState(0);
     const notify = (delta) => setReadCount((x) => x + delta);
     const [popularOnly, setPopularOnly] = useState(false);
-    // → true: 인기 기사 목록
-    // → false: 전체 기사 목록
-    
-    // popularOnly 의 상태에 따라 출력할 배열을 선택
-    //  → filter: 배열에서 원하는 요소만 선택하여 배열로 생성
-    //  → sort: 배열의 요소를 비교하여 정렬 = 원본을 수정
 
-    // 조회수 내림차순으로 정렬
+    // 입력된 검색을 다루기 위한 상태 변수
+    const [search, setSearch] = useState("");
+   
     const sorted = [...articles].sort((a, b) => b.views - a.views);
     const matched = popularOnly ? sorted.filter(a => a.views > 3000) : sorted;
-    // → articles(전체 기사 목록) 
-    // → sorted(조회수 높은 순으로 정렬된 기사 목록) 
-    // → matched(화면에 표시할 기사 목록; 인기 기사 or 전체 기사)
-
 
     return (
         <>
             <Header readCount={readCount} visible={matched.length} total={articles.length}/>
+
+            {/* 검색과 필터를 위한 입력 양식 */}
+            <form>
+                {/* 제목 검색 */}
+                {/*  1. 글자가 바뀔 때마다(onChange) */}
+                {/*  2. 이벤트가 발생한 대상의 입력 값(e.target.value)을 */}
+                {/*  3. 상태변수 search 에 반영(setSearch(...) */}
+                {/*  4. React 가 search 의 상태가 바뀐 것을 감지하고  */}
+                {/*     수정된 부분들을 다시 랜더링하여 화면에 표시 */}
+                <input type="text" value={search} onChange={(e)=>setSearch(e.target.value)}/>
+            </form>
+
             <button onClick={() => setPopularOnly(!popularOnly)}>
                 {popularOnly ? "전체 보기" : "인기만 보기"}
             </button>
