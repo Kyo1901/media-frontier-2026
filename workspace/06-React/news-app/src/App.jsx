@@ -79,6 +79,7 @@ function App() {
     // 1초 단위 시간을 표시하기 위한 상태 변수
     //  = 1초마다 1씩 증가
     const [seconds, setSeconds] = useState(0);
+    const [isOnAuto, setIsOnAuto] = useState(false);
     const increase = () => setSeconds(x => x +1);
 
     // -----------------------------------------------------------------------
@@ -89,6 +90,7 @@ function App() {
                 readCount={readCount}
                 visible={matched.length}
                 total={articles.length}
+                seconds={seconds}
             />
 
             <form onSubmit={(e) => e.preventDefault()}>
@@ -125,10 +127,21 @@ function App() {
             </form>
 
             {/* ----------------------------------------------------- */}
-            <AutoRefresh increase={increase} search={search}/>
-            <h2>Seconds: {seconds}</h2>
-            {/* ----------------------------------------------------- */}
+            {/* 자동 갱신 켜기/끄기 버튼을 추가 */}
+            {/*  - 버튼 상태에 따라 AutoRefresh 가 표시되거나 사라지도록 한다. */}
+            {/*  - 초 단위 시간이 Header 에 표시되도록 한다. */}
 
+            {/* 자동 갱신 여부에 따라 버튼의 내부 문자를 결정 */}
+            <button type="button" onClick={() => setIsOnAuto(!isOnAuto)}>
+                {isOnAuto ? "자동 갱신 끄기" : "자동 갱신 켜기"}
+            </button>
+            {/* 자동 갱신 여부에 따라 생성 여부를 결정 */}
+            {/*  → isOnAuto 가 false 이면 AutoRefresh 컴포넌트가 사라지면서 */}
+            {/*    Effect 의 정리함수가 호출되어 타이머가 해제 */}
+            {/* {isOnAuto ? <AutoRefresh increase={increase}/>: null} */}
+            {isOnAuto && <AutoRefresh increase={increase}/>}
+            {/* ----------------------------------------------------- */}
+        
             <NewsList articles={matched} onRead={notify} />
         </>
     );
