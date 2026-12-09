@@ -1,6 +1,7 @@
 import {useState, useEffect} from "react";
 import Header from "./Header.jsx";
 import NewsList from "./NewsList.jsx";
+import AutoRefresh from "./AutoRefresh.jsx";
 import {articles} from "./articles.js"
 
 function App() {
@@ -64,11 +65,22 @@ function App() {
     //   값이 바뀔 때 마다 타이머가 등록
 
     // 이를 방지하기 위해 return 을 통해 정리 함수를 반환
-    useEffect(() => {
-        const id = setInterval(() => console.log("Interval Timer!"), 1000);
-        return () => clearInterval(id);
-    }, [search]);
+    //  정리 함수
+    //   → effect 가 끝나고 바로 수행되는 함수는 아니다.
+    //   → React 가 정리 함수를 받아뒀다가 때가 됐을 때 수행
+    //      - 의존성 배열의 값이 바뀌어서 effect 가 다시 실행할 때
+    //          다음 effect 가 수행될 때 이전 effect 에서 전달한 정리 함수를 호출
+    //      - 화면에서 사라질 때(언마운트) 정리 함수를 호출
+    // useEffect(() => {
+    //     const id = setInterval(() => console.log("Interval Timer!"), 1000);
+    //     return () => clearInterval(id);
+    // }, [search]);
     
+    // 1초 단위 시간을 표시하기 위한 상태 변수
+    //  = 1초마다 1씩 증가
+    const [seconds, setSeconds] = useState(0);
+    const increase = () => setSeconds(x => x +1);
+
     // -----------------------------------------------------------------------
     return (
         <>
@@ -111,6 +123,11 @@ function App() {
                     초기화
                 </button>
             </form>
+
+            {/* ----------------------------------------------------- */}
+            <AutoRefresh increase={increase} search={search}/>
+            <h2>Seconds: {seconds}</h2>
+            {/* ----------------------------------------------------- */}
 
             <NewsList articles={matched} onRead={notify} />
         </>
