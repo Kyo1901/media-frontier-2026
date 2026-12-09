@@ -41,9 +41,34 @@ function App() {
         // 검색한 내용(search)가 빈 값("")이면 "뉴스 목록"
         // 그렇지 않으면 "검색: ~"
         document.title = search === "" ? "뉴스 목록": `검색: ${search}`;
-        
     }, [search]);
 
+    // 타이머 종류
+    //  setTimeout(func, ms): ms 뒤에 func 을 수행하는 타이머 등록
+    //  setInterval(func, ms): ms 마다 func 을 수행하는 타이머 등록
+
+    // 1초 뒤에 로그를 출력하는 타이머를 등록
+    // setTimeout(() => console.log("Timeout Timer!"), 1000);
+    
+    // 1초 마다 로그를 출력하는 타이머를 등록
+    //  → 언젠가는 종료시킬 타이머라면 타이머 ID 를 저장
+    // const id = setInterval(() => console.log("Interval Timer!"), 1000);
+    // clearInterval(id); // 타이머 ID 를 전달하여 타이머를 해제 = 종료
+
+    // useEffect(() => {
+    //     setInterval(() => console.log("Interval Timer!"), 1000);
+    // }, [search]);
+    // → React 는 한 번 표시하고, 정리하고, 다시 표시한다.
+    // → 표시할 때 마다 타이머를 등록하기 때문에 최소 2개가 수행 
+    // → 의존성 배열에 search 같은 상태 변수가 있는 경우
+    //   값이 바뀔 때 마다 타이머가 등록
+
+    // 이를 방지하기 위해 return 을 통해 정리 함수를 반환
+    useEffect(() => {
+        const id = setInterval(() => console.log("Interval Timer!"), 1000);
+        return () => clearInterval(id);
+    }, [search]);
+    
     // -----------------------------------------------------------------------
     return (
         <>
