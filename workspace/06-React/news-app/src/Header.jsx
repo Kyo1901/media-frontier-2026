@@ -1,7 +1,8 @@
-function Header({readCount, visible, total, seconds}) {
+function Header({readCount, visible, total, seconds, loading}) {
+    const count = loading ? "..." : `(${visible} / ${total})`;
     return (
         <header>
-            <h1>뉴스 목록 / 읽음 {readCount} / ({visible} / {total}) / {seconds}초</h1>
+            <h1>뉴스 목록 / 읽음 {readCount} / {count} / {seconds}초</h1>
         </header>
     );
 }

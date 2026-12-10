@@ -91,6 +91,7 @@ function App() {
                 visible={matched.length}
                 total={articles.length}
                 seconds={seconds}
+                loading={loading}
             />
             
             <form onSubmit={(e) => e.preventDefault()}>
