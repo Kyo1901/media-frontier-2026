@@ -57,7 +57,7 @@ async function delay() {
     //  wait(1000, false); → 약속(Promise)를 반환
     //  await wait(1000, false); → 약속 이행까지 기다리다가 결과를 반환
     try {
-        const result = await wait(1000, false);
+        let result = await wait(1000, false);
         // result = "성공!!";
         console.log("1단계 처리 완료! / " + result);
         // = 1초 뒤에 "1단계 처리 완료! / 성공!!"
@@ -71,6 +71,6 @@ async function delay() {
     } catch(error) {
         console.log("에러: " + error);
     }
-
 }
 
+delay();
