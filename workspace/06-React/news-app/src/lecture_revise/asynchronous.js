@@ -45,6 +45,32 @@ wait(1000, false)
     .catch((error) => {
         console.log("에러: " + error);
     });
-    
 
+
+// async 와 await
+//  - 비동기 처리를 동기 처리처럼 작성하기
+//  - async 는 비동기 함수 앞에 작성
+//    await 은 비동기 함수 안에 작성
+
+// 비동기 함수 delay
+async function delay() {
+    //  wait(1000, false); → 약속(Promise)를 반환
+    //  await wait(1000, false); → 약속 이행까지 기다리다가 결과를 반환
+    try {
+        const result = await wait(1000, false);
+        // result = "성공!!";
+        console.log("1단계 처리 완료! / " + result);
+        // = 1초 뒤에 "1단계 처리 완료! / 성공!!"
+        
+        result += " ★";
+        console.log("2단계 처리 완료! / " + result);
+        // = 1단계 처리 다음에 "2단계 처리 완료! / 성공!! ★"
+        
+        await wait(500, true);  // 거절되면 즉시 catch 구문으로 넘어간다.
+        console.log("3단계 처리 완료!");    // 출력 X
+    } catch(error) {
+        console.log("에러: " + error);
+    }
+
+}
 
