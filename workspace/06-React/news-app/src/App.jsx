@@ -60,6 +60,9 @@ function App() {
     // 에러 메세지를 저장하기 위한 상태 변수
     const [error, setError] = useState("");
 
+    // 다시 시도를 감지하기 위한 상태 변수
+    const [retry, setRetry] = useState(0);
+
     useEffect(() => {
         async function load() {
             setLoading(true);
@@ -73,7 +76,7 @@ function App() {
                 // 정상적으로 응답을 받았는지 검사
                 //  - ok 가 아니면 에러를 발생시킨다.
                 if (!r.ok) throw new Error(`서버가 ${r.status} 를 돌려줬습니다.`);
-
+                
                 // json 형식의 데이터로 변환
                 // const list = await r.json();
                 // setArticles(list);
@@ -87,7 +90,7 @@ function App() {
             }
         }
         load();
-    }, []);
+    }, [retry]); // → retry 값이 바뀔 때 마다 새 Effect 를 수행
 
     // 불러온 파일 상태에 따라 화면에 다르게 표시
     //  - 로딩 중
@@ -98,6 +101,10 @@ function App() {
     else if (error !== "") body = (
         <div className="error">
             <p>{error}</p>
+            {/* 오류가 발생했을 때 다시 시도하기 위한 버튼 */}
+            {/*  → 다시 파일을 요청(useEffect + fetch) */}
+            {/*  → useEffect 가 다시 실행되도록 의존성 배열을 활용 */}
+            <button type="button" onClick={() => setRetry(x => x + 1)}>다시 시도</button>
         </div>
     )
     else body = <NewsList articles={matched} onRead={notify} />;
