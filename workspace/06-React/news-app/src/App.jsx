@@ -78,6 +78,11 @@ function App() {
         load();
     }, []);
 
+    // 불러온 파일 상태에 따라 화면에 다르게 표시
+    let body;
+    if(loading) body = <p className="loading">불러오는 중...</p>;
+    else body = <NewsList articles={matched} onRead={notify} />;
+
     // -----------------------------------------------------------------
     return (
         <>
@@ -126,7 +131,9 @@ function App() {
             </button>
             {isOnAuto && <AutoRefresh increase={increase} />}
 
-            <NewsList articles={matched} onRead={notify} />
+            {/* 파일의 로딩 상태에 따라 화면에 둘 중 표시 */}
+            {/* <NewsList articles={matched} onRead={notify} /> */}
+            {body}
         </>
     );
 }
