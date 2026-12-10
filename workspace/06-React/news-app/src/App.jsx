@@ -2,7 +2,6 @@ import {useState, useEffect} from "react";
 import Header from "./Header.jsx";
 import NewsList from "./NewsList.jsx";
 import AutoRefresh from "./AutoRefresh.jsx";
-import {articles} from "./articles.js"
 
 function App() {
     const [readCount, setReadCount] = useState(0);
@@ -13,6 +12,9 @@ function App() {
     const [seconds, setSeconds] = useState(0);
     const [isOnAuto, setIsOnAuto] = useState(false);
     const increase = () => setSeconds((x) => x + 1);
+    
+    // 기사 목록을 저장하기 위한 상태 변수
+    const [articles, setArticles] = useState([]);
 
     const sorted = [...articles].sort((a, b) => b.views - a.views);
     const matched = sorted
@@ -25,9 +27,9 @@ function App() {
         setSection("");
         setPopularOnly(false);
     }
-    
+
     useEffect(() => {
-        document.title = search === "" ? "뉴스 목록": `검색: ${search}`;
+        document.title = search === "" ? "뉴스 목록" : `검색: ${search}`;
     }, [search]);
 
     // -----------------------------------------------------------------
@@ -40,13 +42,24 @@ function App() {
     //     const r = await fetch("./articles.json");
     //     console.log(r);
     // }, []);
-        
+
+    /*
     useEffect(() => {
         console.log("Effect 실행");
-        return () => { console.log("Effect 정리"); }
+        return () => { console.log("Effect 정리"); };
         // → 전달된 함수의 반환 값은 Effect 의 정리 함수
         // → Effect 의 타이머, 서버 관련 리소스를 해제하기 위한 함수
     }, []);
+    */
+
+    // 로딩 상태 여부를 저장하기 위한 상태 변수
+    //  true: 로딩 중
+    //  false: 로딩 끝(성공인지 실패인지는 알 수 없다.)
+    const [loading, setLoading] = useState(true);
+
+    // 에러 메세지를 저장하기 위한 상태 변수
+    const [error, setError] = useState("");
+
     // -----------------------------------------------------------------
     return (
         <>
@@ -93,8 +106,8 @@ function App() {
             <button type="button" onClick={() => setIsOnAuto(!isOnAuto)}>
                 {isOnAuto ? "자동 갱신 끄기" : "자동 갱신 켜기"}
             </button>
-            {isOnAuto && <AutoRefresh increase={increase}/>}
-        
+            {isOnAuto && <AutoRefresh increase={increase} />}
+
             <NewsList articles={matched} onRead={notify} />
         </>
     );
