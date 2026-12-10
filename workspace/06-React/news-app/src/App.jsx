@@ -12,7 +12,7 @@ function App() {
     const [seconds, setSeconds] = useState(0);
     const [isOnAuto, setIsOnAuto] = useState(false);
     const increase = () => setSeconds((x) => x + 1);
-    
+
     // 기사 목록을 저장하기 위한 상태 변수
     const [articles, setArticles] = useState([]);
 
@@ -60,6 +60,24 @@ function App() {
     // 에러 메세지를 저장하기 위한 상태 변수
     const [error, setError] = useState("");
 
+    useEffect(() => {
+        async function load() {
+            setLoading(true);
+            setError("");
+            // 서버 지연을 대비하기 위해 타이머를 등록
+            await new Promise(r => setTimeout(r, 1000));
+            // 주소를 통해 json 파일 요청
+            const r = await fetch("./articles.json");
+
+            // json 형식의 데이터로 변환
+            // const list = await r.json();
+            // setArticles(list);
+            setArticles(await r.json());
+            setLoading(false);
+        }
+        load();
+    }, []);
+
     // -----------------------------------------------------------------
     return (
         <>
@@ -69,7 +87,7 @@ function App() {
                 total={articles.length}
                 seconds={seconds}
             />
-
+            
             <form onSubmit={(e) => e.preventDefault()}>
                 <input
                     type="text"
