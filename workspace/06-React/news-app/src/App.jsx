@@ -64,23 +64,42 @@ function App() {
         async function load() {
             setLoading(true);
             setError("");
-            // 서버 지연을 대비하기 위해 타이머를 등록
-            await new Promise(r => setTimeout(r, 1000));
-            // 주소를 통해 json 파일 요청
-            const r = await fetch("./articles.json");
+            try {
+                // 서버 지연을 대비하기 위해 타이머를 등록
+                await new Promise(r => setTimeout(r, 1000));
+                // 주소를 통해 json 파일 요청
+                const r = await fetch("./articles.json");
 
-            // json 형식의 데이터로 변환
-            // const list = await r.json();
-            // setArticles(list);
-            setArticles(await r.json());
-            setLoading(false);
+                // 정상적으로 응답을 받았는지 검사
+                //  - ok 가 아니면 에러를 발생시킨다.
+                if (!r.ok) throw new Error(`서버가 ${r.status} 를 돌려줬습니다.`);
+
+                // json 형식의 데이터로 변환
+                // const list = await r.json();
+                // setArticles(list);
+                setArticles(await r.json());
+            } catch(e) { 
+                setError(e.message);
+            } finally {
+                // 성공하든 실패하든 무조건 로딩을 끈다.
+                // 도중에 함수가 종료가 되어도 로딩을 끈다.
+                setLoading(false);
+            }
         }
         load();
     }, []);
 
     // 불러온 파일 상태에 따라 화면에 다르게 표시
+    //  - 로딩 중
+    //  - 에러 발생
+    //  - 정상처리
     let body;
     if(loading) body = <p className="loading">불러오는 중...</p>;
+    else if (error !== "") body = (
+        <div className="error">
+            <p>{error}</p>
+        </div>
+    )
     else body = <NewsList articles={matched} onRead={notify} />;
 
     // -----------------------------------------------------------------
