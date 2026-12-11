@@ -15,6 +15,7 @@ function FormDemo() {
         <div>
             <input value={writer} onChange={onChangeWriter} />
             <input {...title} />
+            
         </div>
     );
 }
