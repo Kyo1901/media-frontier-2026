@@ -1,5 +1,6 @@
 import {useState, useEffect} from "react";
 import { useArticles } from "./useArticles.js";
+import { useSearch } from "./useSearch.js";
 import Header from "./Header.jsx";
 import NewsList from "./NewsList.jsx";
 import AutoRefresh from "./AutoRefresh.jsx";
@@ -20,12 +21,12 @@ function App() {
     const [readCount, setReadCount] = useState(0);
     const notify = (delta) => setReadCount((x) => x + delta);
     const [popularOnly, setPopularOnly] = useState(false);
-    const [search, setSearch] = useState("");
     const [section, setSection] = useState("");
     const [seconds, setSeconds] = useState(0);
     const increase = () => setSeconds((x) => x + 1);
     const [isOnAuto, setIsOnAuto] = useState(false);
     const {articles, loading, error, retry} = useArticles();
+    const {search, onType, clear} = useSearch("");
 
     const sorted = [...articles].sort((a, b) => b.views - a.views);
     const matched = sorted
@@ -34,7 +35,8 @@ function App() {
         .filter((a) => !popularOnly || a.views > 3000);
 
     function reset() {
-        setSearch("");
+        // setSearch("");
+        clear();
         setSection("");
         setPopularOnly(false);
     }
@@ -69,7 +71,7 @@ function App() {
                 <input
                     type="text"
                     value={search}
-                    onChange={(e) => setSearch(e.target.value)}
+                    onChange={onType}
                     placeholder="제목 검색"
                 />
 
