@@ -6,6 +6,7 @@ import AutoRefresh from "./AutoRefresh.jsx";
 // 커스텀 훅 실습 데모 파일
 import OnlineBadge from "./lecture_demo/OnlineBadge.jsx";
 import ScrapButton from "./lecture_demo/ScrapButton.jsx"
+import FormDemo from "./lecture_demo/FormDemo.jsx";
 
 function App() {
     const [readCount, setReadCount] = useState(0);
@@ -69,6 +70,8 @@ function App() {
         <>
             <OnlineBadge/>
             <ScrapButton/>
+            <FormDemo/>
+
             <hr />
             <Header
                 readCount={readCount}
