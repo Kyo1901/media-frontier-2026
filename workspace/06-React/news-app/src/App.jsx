@@ -3,6 +3,10 @@ import Header from "./Header.jsx";
 import NewsList from "./NewsList.jsx";
 import AutoRefresh from "./AutoRefresh.jsx";
 
+// 커스텀 훅 실습 데모 파일
+import OnlineBadge from "./lecture_demo/OnlineBadge.jsx";
+import ScrapButton from "./lecture_demo/ScrapButton.jsx"
+
 function App() {
     const [readCount, setReadCount] = useState(0);
     const notify = (delta) => setReadCount((x) => x + delta);
@@ -61,9 +65,11 @@ function App() {
     )
     else body = <NewsList articles={matched} onRead={notify} />;
 
-    // -----------------------------------------------------------------
     return (
         <>
+            <OnlineBadge/>
+            <ScrapButton/>
+            <hr />
             <Header
                 readCount={readCount}
                 visible={matched.length}
@@ -110,8 +116,6 @@ function App() {
             </button>
             {isOnAuto && <AutoRefresh increase={increase} />}
 
-            {/* 파일의 로딩 상태에 따라 화면에 둘 중 표시 */}
-            {/* <NewsList articles={matched} onRead={notify} /> */}
             {body}
         </>
     );
