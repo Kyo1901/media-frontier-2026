@@ -25,10 +25,6 @@ function App() {
     const [seconds, setSeconds] = useState(0);
     const increase = () => setSeconds((x) => x + 1);
     const [isOnAuto, setIsOnAuto] = useState(false);
-    // const [articles, setArticles] = useState([]);
-    // const [loading, setLoading] = useState(true);
-    // const [error, setError] = useState("");
-    // const [retry, setRetry] = useState(0);
     const {articles, loading, error, retry} = useArticles();
 
     const sorted = [...articles].sort((a, b) => b.views - a.views);
@@ -46,24 +42,6 @@ function App() {
     useEffect(() => {
         document.title = search === "" ? "뉴스 목록" : `검색: ${search}`;
     }, [search]);
-
-    // useEffect(() => {
-    //     async function load() {
-    //         setLoading(true);
-    //         setError("");
-    //         try {
-    //             await new Promise(r => setTimeout(r, 1000));
-    //             const r = await fetch("./articles.json");
-    //             if (!r.ok) throw new Error(`서버가 ${r.status} 를 돌려줬습니다.`);
-    //             setArticles(await r.json());
-    //         } catch(e) { 
-    //             setError(e.message);
-    //         } finally {
-    //             setLoading(false);
-    //         }
-    //     }
-    //     load();
-    // }, [retry]);
 
     let body;
     // 상태 변수에 따라 UI 가 달라진다.
