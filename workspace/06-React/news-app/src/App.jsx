@@ -17,7 +17,9 @@ import AutoRefresh from "./AutoRefresh.jsx";
          1. fetch 로 불러오는 Effect
 */
 
+const SECTIONS = ["정치", "경제", "문화", "스포츠", "사회"];
 function App() {
+
     const [readCount, setReadCount] = useState(0);
     const notify = (delta) => setReadCount((x) => x + delta);
     const [popularOnly, setPopularOnly] = useState(false);
@@ -39,11 +41,13 @@ function App() {
             : b.published.localeCompare(a.published)
     );
 
-
     const matched = sorted
         .filter((a) => search === "" || a.title.includes(search))
         .filter((a) => section === "" || a.section === section)
         .filter((a) => !popularOnly || a.views > 3000);
+
+    // 섹션 별 기사 건수를 구하는 함수
+    const countOf = (s) => articles.filter((a) => a.section === s).length;  
 
     function reset() {
         clear();
@@ -78,7 +82,7 @@ function App() {
                 seconds={seconds}
                 loading={loading}
             />
-            
+
             <form onSubmit={(e) => e.preventDefault()}>
                 <input
                     type="text"
@@ -92,12 +96,13 @@ function App() {
                     onChange={(e) => setSection(e.target.value)}
                 >
                     <option value="">전체</option>
-                    <option value="정치">정치</option>
-                    <option value="경제">경제</option>
-                    <option value="사회">사회</option>
-                    <option value="문화">문화</option>
-                    <option value="스포츠">스포츠</option>
-                    <option value="IT">IT</option>
+                    {/* key 는 넣어줘야 식별이 가능하다. */}
+                    {/*  → 그래야 React 가 변화를 감지하고 리렌더링을 한다. */}
+                    {SECTIONS.map((s) => (
+                        <option key={s} value={s}>
+                            {s} ({countOf(s)})
+                        </option>
+                    ))}
                 </select>
 
                 {/* 정렬(sort) 방식 */}
