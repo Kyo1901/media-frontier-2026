@@ -5,6 +5,7 @@ import Header from "./Header.jsx";
 import NewsList from "./NewsList.jsx";
 import AutoRefresh from "./AutoRefresh.jsx";
 import TopThree from "./TopThree.jsx";
+import SearchForm from "./SearchForm.jsx";
 
 /*
     App 컴포넌트의 코드 길이가 너무 길다.
@@ -91,51 +92,26 @@ function App() {
                 loading={loading}
             />
 
-            <form onSubmit={(e) => e.preventDefault()}>
-                <input
-                    type="text"
-                    value={search}
-                    onChange={onType}
-                    placeholder="제목 검색"
-                />
-
-                <select
-                    value={section}
-                    onChange={(e) => setSection(e.target.value)}
-                >
-                    <option value="">전체</option>
-                    {/* key 는 넣어줘야 식별이 가능하다. */}
-                    {/*  → 그래야 React 가 변화를 감지하고 리렌더링을 한다. */}
-                    {SECTIONS.map((s) => (
-                        <option key={s} value={s}>
-                            {s} ({countOf(s)})
-                        </option>
-                    ))}
-                </select>
-
-                {/* 정렬(sort) 방식 */}
-                <select value={sort} onChange={(e) => setSort(e.target.value)}>
-                    <option value="최신">최신순</option>
-                    <option value="조회">조회순</option>
-                </select>
-
-                <button
-                    type="button"
-                    onClick={() => setPopularOnly(!popularOnly)}
-                >
-                    {popularOnly ? "전체 보기" : "인기만 보기"}
-                </button>
-
-                <button type="button" onClick={reset}>
-                    초기화
-                </button>
-            </form>
+            {/* 검색을 하는 입력 양식을 컴포넌트 파일로 분리 (SearchForm.jsx) */}
+            {/*  → 입력 양식에 사용된 변수와 함수를 속성(props)으로 전달 */}
+            <SearchForm
+                search={search}
+                onType={onType}
+                sections={SECTIONS}
+                countOf={countOf}
+                section={section}
+                onSection={(e) => setSection(e.target.value)}
+                sort={sort}
+                onSort={(e) => setSort(e.target.value)}
+                popularOnly={popularOnly}
+                onTogglePopular={() => setPopularOnly(!popularOnly)}
+                onReset={reset}
+            />
 
             <button type="button" onClick={() => setIsOnAuto(!isOnAuto)}>
                 {isOnAuto ? "자동 갱신 끄기" : "자동 갱신 켜기"}
             </button>
             {isOnAuto && <AutoRefresh increase={increase} />}
-
             {body}
         </>
     );
