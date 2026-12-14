@@ -4,6 +4,8 @@ import { useSearch } from "./useSearch.js";
 import Header from "./Header.jsx";
 import NewsList from "./NewsList.jsx";
 import AutoRefresh from "./AutoRefresh.jsx";
+import TopThree from "./TopThree.jsx";
+
 /*
     App 컴포넌트의 코드 길이가 너무 길다.
       → 화면에 보여지는 루트 컴포넌트이기 때문에 여러 컴포넌트와 Effect 등이 있다.
@@ -71,7 +73,13 @@ function App() {
             <button type="button" onClick={retry}>다시 시도</button>
         </div>
     )
-    else body = <NewsList articles={matched} onRead={notify} />;
+    else body = (
+        // 기사 목록을 표시할 때 많이 본 기사 목록도 같이 표시된다.
+        <div>
+            <TopThree articles={articles} />
+            <NewsList articles={matched} onRead={notify} />
+        </div>
+    );
 
     return (
         <>
