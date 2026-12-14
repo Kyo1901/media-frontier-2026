@@ -28,17 +28,29 @@ function App() {
     const {articles, loading, error, retry} = useArticles();
     const {search, onType, clear} = useSearch("");
 
-    const sorted = [...articles].sort((a, b) => b.views - a.views);
+    // 기사 정렬 방식을 저장할 상태 변수
+    const [sort, setSort] = useState("최신");
+
+    // 날짜 순으로 정렬을 하기 위한 표현식 수정
+    //  날짜 최신순: 날짜 값이 큰 기사가 왼쪽에 배치
+    const sorted = [...articles].sort((a, b) => 
+        sort === "조회"
+            ? b.views - a.views
+            : b.published.localeCompare(a.published)
+    );
+
+
     const matched = sorted
         .filter((a) => search === "" || a.title.includes(search))
         .filter((a) => section === "" || a.section === section)
         .filter((a) => !popularOnly || a.views > 3000);
 
     function reset() {
-        // setSearch("");
         clear();
         setSection("");
         setPopularOnly(false);
+        // 초기화할 때 정렬 방식도 기본 정렬 방식인 최신순으로 초기화
+        setSort("최신");
     }
 
     useEffect(() => {
@@ -86,6 +98,12 @@ function App() {
                     <option value="문화">문화</option>
                     <option value="스포츠">스포츠</option>
                     <option value="IT">IT</option>
+                </select>
+
+                {/* 정렬(sort) 방식 */}
+                <select value={sort} onChange={(e) => setSort(e.target.value)}>
+                    <option value="최신">최신순</option>
+                    <option value="조회">조회순</option>
                 </select>
 
                 <button
