@@ -1,96 +1,26 @@
-import {useState, useEffect} from "react";
-import { useArticles } from "./useArticles.js";
-import { useSearch } from "./useSearch.js";
-import Header from "./Header.jsx";
-import NewsList from "./NewsList.jsx";
-import AutoRefresh from "./AutoRefresh.jsx";
-import TopThree from "./TopThree.jsx";
-import SearchForm from "./SearchForm.jsx";
+// App 에서 보여지던 화면을 ArticleList 컴포넌트로 분리
+// → App 에서는 URL 경로에 따른 화면이 보여지도록 라우터 역할
 
-const SECTIONS = ["정치", "경제", "문화", "스포츠", "사회"];
+import {BrowserRouter, Routes, Route} from 'react-router'
+import ArticleList from './ArticleList';
+import ArticleDetail from './ArticleDetail';
+
+
 function App() {
-    const [readCount, setReadCount] = useState(0);
-    const notify = (delta) => setReadCount((x) => x + delta);
-    const [popularOnly, setPopularOnly] = useState(false);
-    const [section, setSection] = useState("");
-    const [seconds, setSeconds] = useState(0);
-    const increase = () => setSeconds((x) => x + 1);
-    const [isOnAuto, setIsOnAuto] = useState(false);
-    const {articles, loading, error, retry} = useArticles();
-    const {search, onType, clear} = useSearch("");
-
-    const [sort, setSort] = useState("최신");
-
-    const sorted = [...articles].sort((a, b) => 
-        sort === "조회"
-            ? b.views - a.views
-            : b.published.localeCompare(a.published)
-    );
-
-    const matched = sorted
-        .filter((a) => search === "" || a.title.includes(search))
-        .filter((a) => section === "" || a.section === section)
-        .filter((a) => !popularOnly || a.views > 3000);
-
-    const countOf = (s) => articles.filter((a) => a.section === s).length;  
-
-    function reset() {
-        clear();
-        setSection("");
-        setPopularOnly(false);
-        setSort("최신");
-    }
-
-    useEffect(() => {
-        document.title = search === "" ? "뉴스 목록" : `검색: ${search}`;
-    }, [search]);
-
-    let body;
-    if(loading) body = <p className="loading">불러오는 중...</p>;
-    else if (error !== "") body = (
-        <div className="error">
-            <p>{error}</p>
-            <button type="button" onClick={retry}>다시 시도</button>
-        </div>
-    )
-    else body = (
-        <div>
-            <TopThree articles={articles} />
-            <NewsList articles={matched} onRead={notify} />
-        </div>
-    );
-
     return (
-        <>
-            <Header
-                readCount={readCount}
-                visible={matched.length}
-                total={articles.length}
-                seconds={seconds}
-                loading={loading}
-            />
+        <BrowserRouter>
+            <Routes>
+                {/* 메인 페이지 */}
+                <Route path="/" element={<ArticleList/>}/>
 
-            <SearchForm
-                search={search}
-                onType={onType}
-                sections={SECTIONS}
-                countOf={countOf}
-                section={section}
-                onSection={(e) => setSection(e.target.value)}
-                sort={sort}
-                onSort={(e) => setSort(e.target.value)}
-                popularOnly={popularOnly}
-                onTogglePopular={() => setPopularOnly(!popularOnly)}
-                onReset={reset}
-            />
-
-            <button type="button" onClick={() => setIsOnAuto(!isOnAuto)}>
-                {isOnAuto ? "자동 갱신 끄기" : "자동 갱신 켜기"}
-            </button>
-            {isOnAuto && <AutoRefresh increase={increase} />}
-            {body}
-        </>
-    );
+                {/* 기사 상세 페이지 */}
+                {/*  ":id" = 상페 페이지에 표시할 기사 번호 */}
+                {/*    → 기사 번호는 사용자가 클릭한 뉴스의 번호이기 때문에 */}
+                {/*      동적 라우팅으로 처리를 해야한다. */}
+                <Route path="/기사/:id" element={<ArticleDetail/>}/>
+            </Routes>
+        </BrowserRouter>
+    );  
 }
 
 export default App;
