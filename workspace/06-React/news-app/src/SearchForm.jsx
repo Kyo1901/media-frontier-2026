@@ -27,8 +27,6 @@ function SearchForm({
                 onChange={onSection}
             >
                 <option value="">전체</option>
-                {/* key 는 넣어줘야 식별이 가능하다. */}
-                {/*  → 그래야 React 가 변화를 감지하고 리렌더링을 한다. */}
                 {sections.map((s) => (
                     <option key={s} value={s}>
                         {s} ({countOf(s)})
@@ -36,7 +34,6 @@ function SearchForm({
                 ))}
             </select>
 
-            {/* 정렬(sort) 방식 */}
             <select value={sort} onChange={onSort}>
                 <option value="최신">최신순</option>
                 <option value="조회">조회순</option>
