@@ -12,7 +12,7 @@ export function useArticles() {
             setError("");
             try {
                 await new Promise((r) => setTimeout(r, 1000));
-                const r = await fetch("./articles.json");
+                const r = await fetch("/articles.json");
                 if (!r.ok)
                     throw new Error(`서버가 ${r.status} 를 돌려줬습니다.`);
                 setArticles(await r.json());
