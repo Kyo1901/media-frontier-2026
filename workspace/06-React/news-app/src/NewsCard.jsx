@@ -1,4 +1,3 @@
-import {useState} from 'react';
 import { Link } from 'react-router';
 import { useArticleContext } from './ArticleContext';
 
@@ -12,10 +11,10 @@ function NewsCard({ id, title, section, reporter, published, views }) {
     const isRead = readIds.includes(id);
 
     // 더 이상 사용하지 않는 함수
-    function markRead() {
-        onRead(isRead ? -1 : 1);
-        setIsRead(!isRead);
-    }
+    // function markRead() {
+    //     onRead(isRead ? -1 : 1);
+    //     setIsRead(!isRead);
+    // }
 
     let label;
     if (views > 10000) label = "화제";
