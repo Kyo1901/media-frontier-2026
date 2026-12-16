@@ -1,12 +1,12 @@
 import { useParams, useNavigate, Link } from "react-router";
-import { useArticles } from "./useArticles";
+import { useArticleContext } from "./ArticleContext";
 
 function ArticleDetail() {
   const { id } = useParams();
 
   const navigate = useNavigate();
 
-  const { articles, loading, error } = useArticles();
+  const { articles, loading, error } = useArticleContext();
 
   if(loading) return <p className="loading">불러오는 중...</p>;
   if(error !== "") return <p className="error">{error}</p>;

@@ -3,6 +3,16 @@ import ArticleList from './ArticleList';
 import ArticleDetail from './ArticleDetail';
 import { ArticleProvider } from './ArticleContext';
 
+// function Test() {
+//     try {
+//         useArticleContext();
+//         console.log("정상처리");
+//     } catch(e) {
+//         console.log(e.message);
+//     }
+//     return null;
+// }
+
 function App() {
     return (
         <ArticleProvider>
