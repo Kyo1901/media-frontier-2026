@@ -6,6 +6,7 @@ import NewsList from "./NewsList.jsx";
 import AutoRefresh from "./AutoRefresh.jsx";
 import TopThree from "./TopThree.jsx";
 import SearchForm from "./SearchForm.jsx";
+import { useArticleContext } from "./ArticleContext.jsx";
 
 const SECTIONS = ["정치", "경제", "문화", "스포츠", "사회"];
 function ArticleList() {
@@ -16,8 +17,13 @@ function ArticleList() {
     const [seconds, setSeconds] = useState(0);
     const increase = () => setSeconds((x) => x + 1);
     const [isOnAuto, setIsOnAuto] = useState(false);
-    const { articles, loading, error, retry } = useArticles();
-    const { search, onType, clear } = useSearch("");
+    
+    // 커스텀 훅 두개로 불러오던 것을 컨텍스트로 불러와서 사용한다.
+    // const { articles, loading, error, retry } = useArticles();
+    // const { search, onType, clear } = useSearch("");
+    
+    const { articles, loading, error, retry, search, onType, clear } = useArticleContext();
+
 
     const [sort, setSort] = useState("최신");
 
