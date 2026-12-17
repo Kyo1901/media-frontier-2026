@@ -20,7 +20,13 @@ function articlesReducer(state, action) {
 
         // 새로운 상황이 추가된 경우 새 case 문만 추가
         // case "추가": return { articles:[...state.list, action.newArticle],          loading: false, error: action.message};
-        default: state;
+        
+        // default: return state;
+        // → 지원하지 않는 상황이나 잘못된 상황이 들어온 경우
+        //   강제로 오류를 발생
+        // → console 에서 오류 확인
+        //    → 원인과 발생 위치를 확인하고 잘못된 type 을 찾아 수정
+        default: throw new Error(`모르는 상황입니다. type=${action.type}`);
     }
 }
 
