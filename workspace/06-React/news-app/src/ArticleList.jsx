@@ -13,28 +13,15 @@ function ArticleList() {
     const [seconds, setSeconds] = useState(0);
     const increase = () => setSeconds((x) => x + 1);
     const [isOnAuto, setIsOnAuto] = useState(false);
-    
-    // 커스텀 훅 두개로 불러오던 것을 컨텍스트로 불러와서 사용한다.
-    // const { articles, loading, error, retry } = useArticles();
-    // const { search, onType, clear } = useSearch("");
-
-    // readIds 상태로 읽혀진 기사들의 상태를 관리
-    // const [readCount, setReadCount] = useState(0);
-    // const notify = (delta) => setReadCount((x) => x + delta);
 
     const { articles, loading, error, retry, search, onType, clear, readIds } = useArticleContext();
-    // → toggleRead() 는 여기서 사용할 기능이 아니다.
-    // → [읽음] 버튼을 누르면 수행할 기능
-
 
     const [sort, setSort] = useState("최신");
-
     const sorted = [...articles].sort((a, b) =>
         sort === "조회"
             ? b.views - a.views
             : b.published.localeCompare(a.published),
     );
-
     const matched = sorted
         .filter((a) => search === "" || a.title.includes(search))
         .filter((a) => section === "" || a.section === section)
@@ -69,7 +56,6 @@ function ArticleList() {
             <div>
                 <TopThree articles={articles} />
 
-                {/* onRead 기능을 제거: 컨텍스트에 toggleRead 기능을 통해 관리 */}
                 <NewsList articles={matched} />
             </div>
         );
@@ -77,7 +63,6 @@ function ArticleList() {
     return (
         <>
             <Header
-                // 읽혀진 기사들을 관리하는 배열을 통해 개수 표시
                 readCount={readIds.length}
                 visible={matched.length}
                 total={articles.length}
