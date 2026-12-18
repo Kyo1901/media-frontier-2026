@@ -1,0 +1,84 @@
+/* ============================================================
+   index.css — 3일차 수업 «맨 앞»에 src/index.css 를 이 파일로 통째로 바꿉니다.
+
+   🔴 2과목(HTML/CSS) 6일차 카드 CSS 에서 «카드 부분만» 가져왔습니다
+      (13일차 style.css 와 같은 값입니다).
+      클래스 이름은 하나도 안 바꿨습니다 — .card · .badge 는 2일차부터
+      React 카드에 붙어 있었습니다. 그것이 오늘 값을 합니다.
+
+   🔴 맨 아래 .read 는 실습 ②[2] 용입니다. 읽은 카드가 흐려집니다.
+
+   🔴 CSS 를 React 에서 제대로 다루는 것은 13일차입니다. 오늘은 붙이기만 합니다.
+   ============================================================ */
+
+:root {
+  --brand: #1f5065;
+  --bg: #f5f5f5;
+  --surface: #fff;
+  --on-brand: #fff;
+  --line: #ddd;
+  --text: #333;
+  --muted: #6f6f6f;
+  --gap: 16px;
+  --radius: 4px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, "Malgun Gothic", sans-serif;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  padding: var(--gap);
+}
+
+ul { list-style: none; }
+a  { color: inherit; text-decoration: none; }
+
+h1 { font-size: 28px; margin-bottom: var(--gap); }
+
+.card {
+  background: var(--surface);
+  padding: var(--gap);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.card a { font-size: 18px; font-weight: 600; }
+
+.card dl {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* 「인기 · 보통」 — 13일차 style.css 에는 없는 규칙. 제목에 붙어 보이지 않게 한 칸 띄운다 (3일차에 더함) */
+.hot { margin-right: 8px; font-size: 14px; font-weight: 600; }
+
+.badge {
+  display: inline-block;
+  /* 🔴 JSX 는 요소 사이의 «공백만 있는 줄»을 지웁니다 — 2과목 HTML 과 갈리는 자리.
+     이 한 줄이 없으면 배지와 제목이 붙습니다 (13일차 style.css 와 같은 이유). */
+  margin-right: 6px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  margin-bottom: 4px;
+}
+
+/* 🔴 2과목 6일차에서 «재서» 정한 값입니다 — 바탕 따라 뒤집히는 var(--text). 지우지 마십시오. */
+.card a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* 목록 판 — 2과목 5일차 그대로 */
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--gap);
+}
+
+/* 실습 ②[2] — 읽은 카드 */
+.read { opacity: .45; }
