@@ -3,6 +3,9 @@ import ArticleList from './ArticleList';
 import ArticleDetail from './ArticleDetail';
 import { ArticleProvider } from './ArticleContext';
 
+// 전역 CSS 파일 포함
+import './style.css';
+
 function App() {
     return (
         <ArticleProvider>
