@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { useArticleContext } from './ArticleContext';
+import Badge from './Badge';
 
 function NewsCard({ id, title, section, reporter, published, views }) {
     const { readIds, toggleRead } = useArticleContext();
@@ -13,7 +14,10 @@ function NewsCard({ id, title, section, reporter, published, views }) {
     return (
         
         <li className={isRead ? "card read" : "card"}>
-            <span className="badge">{section}</span>
+            {/* 섹션 별 스타일을 설정하도록 컴포넌트로 분리 */}
+            {/* <span className="badge">{section}</span> */}
+            <Badge section={section}/>
+
             <span className="hot">{label}</span>
             <Link to={`/기사/${id}`}>{title}</Link>
 
@@ -25,7 +29,7 @@ function NewsCard({ id, title, section, reporter, published, views }) {
                 <dt>조회</dt>
                 <dd>{views ? views.toLocaleString() : " - "}</dd>
             </dl>
-            
+
             <button className="btn" onClick={() => toggleRead(id)}>{isRead ? "읽음" : "안읽음"}</button>
         </li>
     );

@@ -19,12 +19,12 @@ function ArticleDetail() {
       <article>
           <h2>{article.title}</h2>
           <p className="meta">
-            {article.section} /
-            {article.reporter} /
-            {article.published} / 
-            {article.views.toLocaleString()}회
+              {article.section} /{article.reporter} /{article.published} /
+              {article.views.toLocaleString()}회
           </p>
-          <button type="button" className="btn" onClick={() => navigate(-1)}>뒤로</button>
+          <button type="button" className="btn" onClick={() => navigate(-1)}>
+              뒤로
+          </button>
           <Link to="/">목록으로</Link>
       </article>
   );
