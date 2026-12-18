@@ -5,6 +5,7 @@ import AutoRefresh from "./AutoRefresh.jsx";
 import TopThree from "./TopThree.jsx";
 import SearchForm from "./SearchForm.jsx";
 import { useArticleContext } from "./ArticleContext.jsx";
+import ReloadButton from "./ReloadButton.jsx";
 
 const SECTIONS = ["정치", "경제", "문화", "스포츠", "사회"];
 function ArticleList() {
@@ -46,15 +47,15 @@ function ArticleList() {
         body = (
             <div className="error">
                 <p>{error}</p>
-                <button type="button" className="btn" onClick={retry}>
-                    다시 시도
-                </button>
+                {/* <button type="button" className="btn" onClick={retry}> 다시 시도</button> */}
+                <ReloadButton>다시 시도</ReloadButton>
             </div>
         );
     else
         body = (
             <div>
-                <button type="button" className="btn" onClick={retry}>새로받기</button>
+                {/* <button type="button" className="btn" onClick={retry}>새로 받기</button> */}
+                <ReloadButton>새로 받기</ReloadButton>
                 <TopThree articles={articles} />
                 <NewsList articles={matched} />
             </div>

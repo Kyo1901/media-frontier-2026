@@ -3,14 +3,13 @@
 .badge {
     display: inline-block;
     margin-right: 6px;
-    background: #1f5065;
-    color: #fff;
+    background: var(--brand);
+    color: var(--on-brand);
     font-size: 12px;
     padding: 2px 8px;
     border-radius: 4px;
     margin-bottom: 4px;
 }
-
 
 .스포츠 { background-color: #2f5f3f; }
 .경제 { background-color: #7a4a12; }
