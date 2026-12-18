@@ -25,7 +25,8 @@ function NewsCard({ id, title, section, reporter, published, views }) {
                 <dt>조회</dt>
                 <dd>{views ? views.toLocaleString() : " - "}</dd>
             </dl>
-            <button onClick={() => toggleRead(id)}>{isRead ? "읽음" : "안읽음"}</button>
+            
+            <button className="btn" onClick={() => toggleRead(id)}>{isRead ? "읽음" : "안읽음"}</button>
         </li>
     );
 }
