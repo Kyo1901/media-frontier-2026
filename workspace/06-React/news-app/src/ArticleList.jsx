@@ -46,7 +46,7 @@ function ArticleList() {
         body = (
             <div className="error">
                 <p>{error}</p>
-                <button type="button" onClick={retry}>
+                <button type="button" className="btn" onClick={retry}>
                     다시 시도
                 </button>
             </div>
@@ -54,7 +54,7 @@ function ArticleList() {
     else
         body = (
             <div>
-                <button type="button" onClick={retry}>새로받기</button>
+                <button type="button" className="btn" onClick={retry}>새로받기</button>
                 <TopThree articles={articles} />
                 <NewsList articles={matched} />
             </div>
@@ -84,7 +84,7 @@ function ArticleList() {
                 onReset={reset}
             />
 
-            <button type="button" onClick={() => setIsOnAuto(!isOnAuto)}>
+            <button type="button" className="btn" onClick={() => setIsOnAuto(!isOnAuto)}>
                 {isOnAuto ? "자동 갱신 끄기" : "자동 갱신 켜기"}
             </button>
             {isOnAuto && <AutoRefresh increase={increase} />}

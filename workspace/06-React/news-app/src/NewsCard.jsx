@@ -11,10 +11,10 @@ function NewsCard({ id, title, section, reporter, published, views }) {
     else label = "보통";
 
     return (
+        
         <li className={isRead ? "card read" : "card"}>
             <span className="badge">{section}</span>
             <span className="hot">{label}</span>
-
             <Link to={`/기사/${id}`}>{title}</Link>
 
             <dl>

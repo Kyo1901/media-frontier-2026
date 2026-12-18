@@ -14,7 +14,7 @@ function SearchForm({
 }) {
 
     return (
-        <form onSubmit={(e) => e.preventDefault()}>
+        <form className="search" onSubmit={(e) => e.preventDefault()}>
             <input
                 type="text"
                 value={search}
@@ -39,11 +39,11 @@ function SearchForm({
                 <option value="조회">조회순</option>
             </select>
 
-            <button type="button" onClick={onTogglePopular}>
+            <button type="button" className="btn" onClick={onTogglePopular}>
                 {popularOnly ? "전체 보기" : "인기만 보기"}
             </button>
 
-            <button type="button" onClick={onReset}>
+            <button type="button" className="btn" onClick={onReset}>
                 초기화
             </button>
         </form>

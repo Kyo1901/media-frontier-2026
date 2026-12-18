@@ -24,7 +24,7 @@ function ArticleDetail() {
             {article.published} / 
             {article.views.toLocaleString()}회
           </p>
-          <button type="button" onClick={() => navigate(-1)}>뒤로</button>
+          <button type="button" className="btn" onClick={() => navigate(-1)}>뒤로</button>
           <Link to="/">목록으로</Link>
       </article>
   );
