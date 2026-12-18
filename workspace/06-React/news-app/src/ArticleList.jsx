@@ -54,7 +54,6 @@ function ArticleList() {
     else
         body = (
             <div>
-                {/* 새로 요청하기 */}
                 <button type="button" onClick={retry}>새로받기</button>
                 <TopThree articles={articles} />
                 <NewsList articles={matched} />
