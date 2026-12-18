@@ -15,7 +15,7 @@ function ArticleList() {
     const increase = () => setSeconds((x) => x + 1);
     const [isOnAuto, setIsOnAuto] = useState(false);
 
-    const { articles, loading, error, retry, search, onType, clear, readIds } = useArticleContext();
+    const { articles, loading, error, search, onType, clear, readIds } = useArticleContext();
 
     const [sort, setSort] = useState("최신");
     const sorted = [...articles].sort((a, b) =>
