@@ -1,7 +1,9 @@
+import { useState } from "react";
 
 function SearchForm({
     search,
     onType,
+    onTypeEnd,
     section,
     onSection,
     sections,
@@ -12,13 +14,13 @@ function SearchForm({
     onTogglePopular,
     onReset,
 }) {
-
     return (
         <form className="search" onSubmit={(e) => e.preventDefault()}>
             <input
                 type="text"
                 value={search}
                 onChange={onType}
+                onCompositionEnd={onTypeEnd}
                 placeholder="제목 검색"
             />
 

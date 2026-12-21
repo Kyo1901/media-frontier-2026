@@ -13,16 +13,16 @@ import {useSearch} from './useSearch.js'
 const SECTIONS = ["정치", "경제", "문화", "스포츠", "사회"];
 function ArticleList() {
     const [popularOnly, setPopularOnly] = useState(false);
-    const [section, setSection] = useState("");
     const [seconds, setSeconds] = useState(0);
     const increase = () => setSeconds((x) => x + 1);
     const [isOnAuto, setIsOnAuto] = useState(false);
-
+    
     // 검색 관련 상태 변수는 Context 에서 제외했기 때문에 분리
     // const { articles, loading, error, search, onType, clear, readIds } = useArticleContext();
     // const [sort, setSort] = useState("최신");
+    // const [section, setSection] = useState("");
     const { articles, loading, error, readIds } = useArticleContext();
-    const { search, onType, clear, sort, onSort} = useSearch();
+    const { search, onType, onTypeEnd,clear, sort, onSort, section, onSection} = useSearch();
     // → 현재 컴포넌트 내에서 setSort() 를 onSort() 로 치환
     // → reset() 함수 내에서 정렬을 초기화하지 않는다. = 명령어 삭제
 
@@ -40,14 +40,13 @@ function ArticleList() {
 
     function reset() {
         clear();
-        setSection("");
         setPopularOnly(false);
     }
 
     useEffect(() => {
         document.title = search === "" ? "뉴스 목록" : `검색: ${search}`;
     }, [search]);
-
+    
     let body;
     if (loading) body = <p className="loading">불러오는 중...</p>;
     else if (error !== "")
@@ -81,10 +80,11 @@ function ArticleList() {
             <SearchForm
                 search={search}
                 onType={onType}
+                onTypeEnd={onTypeEnd}   // >> onTypeEnd 추가
                 sections={SECTIONS}
                 countOf={countOf}
                 section={section}
-                onSection={(e) => setSection(e.target.value)}
+                onSection={onSection}
                 sort={sort}
                 onSort={onSort}
                 popularOnly={popularOnly}
