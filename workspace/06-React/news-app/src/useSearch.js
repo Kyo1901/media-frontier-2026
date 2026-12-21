@@ -42,7 +42,10 @@ export function useSearch() {
         if(merged.sort !=="최신")   next.sort = merged.sort;
         if(merged.section)          next.section = merged.section;
 
-        setSearchParams(next);
+        // 기존에 검색된 상태에서 뒤로가기 할 경우 이전 검색값으로 되돌아간다.
+        //  - 예산 → (뒤로가기) → 예
+        // replace 를 설정하면 현재 페이지에서 방문 기록을 덮는다.
+        setSearchParams(next, {replace:true});
     }
 
 
@@ -67,7 +70,7 @@ export function useSearch() {
         onSection: e => toQuery({section:e.target.value}),
         clear: () => {
             setSearchText("");
-            setSearchParams({});
+            setSearchParams({}, { replace: true });
         },
     };
 }
