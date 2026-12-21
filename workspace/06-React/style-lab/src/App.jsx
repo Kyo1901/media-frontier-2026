@@ -1,7 +1,3 @@
-import { useState } from "react";
-import heroImg from "./assets/hero.png";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
 import "./App.css";
 
 import Chip from '@mui/material/Chip';
@@ -22,7 +18,6 @@ function App() {
                 </li>
                 <li className="rounded border border-gray-200 bg-white p-4">
                     <Chip label="경제" color="primary" size="small"/>
-
                     <a className="text-lg font-semibold">
                         환율 정책 발표에 업계 촉각
                     </a>

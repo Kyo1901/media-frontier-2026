@@ -7,6 +7,9 @@ import SearchForm from "./SearchForm.jsx";
 import { useArticleContext } from "./ArticleContext.jsx";
 import ReloadButton from "./ReloadButton.jsx";
 
+// Context 에서 분리된 useSearch 를 포함
+import {useSearch} from './useSearch.js'
+
 const SECTIONS = ["정치", "경제", "문화", "스포츠", "사회"];
 function ArticleList() {
     const [popularOnly, setPopularOnly] = useState(false);
@@ -15,9 +18,14 @@ function ArticleList() {
     const increase = () => setSeconds((x) => x + 1);
     const [isOnAuto, setIsOnAuto] = useState(false);
 
-    const { articles, loading, error, search, onType, clear, readIds } = useArticleContext();
+    // 검색 관련 상태 변수는 Context 에서 제외했기 때문에 분리
+    // const { articles, loading, error, search, onType, clear, readIds } = useArticleContext();
+    // const [sort, setSort] = useState("최신");
+    const { articles, loading, error, readIds } = useArticleContext();
+    const { search, onType, clear, sort, onSort} = useSearch();
+    // → 현재 컴포넌트 내에서 setSort() 를 onSort() 로 치환
+    // → reset() 함수 내에서 정렬을 초기화하지 않는다. = 명령어 삭제
 
-    const [sort, setSort] = useState("최신");
     const sorted = [...articles].sort((a, b) =>
         sort === "조회"
             ? b.views - a.views
@@ -34,7 +42,6 @@ function ArticleList() {
         clear();
         setSection("");
         setPopularOnly(false);
-        setSort("최신");
     }
 
     useEffect(() => {
@@ -79,7 +86,7 @@ function ArticleList() {
                 section={section}
                 onSection={(e) => setSection(e.target.value)}
                 sort={sort}
-                onSort={(e) => setSort(e.target.value)}
+                onSort={onSort}
                 popularOnly={popularOnly}
                 onTogglePopular={() => setPopularOnly(!popularOnly)}
                 onReset={reset}
