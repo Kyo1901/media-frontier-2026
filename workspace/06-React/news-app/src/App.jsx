@@ -5,11 +5,13 @@ import { ArticleProvider } from './ArticleContext';
 
 // 전역 CSS 파일 포함
 import './style.css';
+import SiteHeader from './SiteHeader';
 
 function App() {
     return (
         <ArticleProvider>
             <BrowserRouter>
+                <SiteHeader/>
                 <Routes>
                     <Route path="/" element={<ArticleList />} />
                     <Route path="/기사/:id" element={<ArticleDetail />} />
