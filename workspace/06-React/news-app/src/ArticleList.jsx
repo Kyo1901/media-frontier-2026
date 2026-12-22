@@ -8,7 +8,7 @@ import { useArticleContext } from "./ArticleContext.jsx";
 import ReloadButton from "./ReloadButton.jsx";
 
 // Context 에서 분리된 useSearch 를 포함
-import {useSearch} from './useSearch.js'
+import { useSearch } from "./useSearch.js";
 
 const SECTIONS = ["정치", "경제", "문화", "스포츠", "사회"];
 function ArticleList() {
@@ -16,10 +16,19 @@ function ArticleList() {
     const [seconds, setSeconds] = useState(0);
     const increase = () => setSeconds((x) => x + 1);
     const [isOnAuto, setIsOnAuto] = useState(false);
-    
+
     // 즐겨찾기된 기사 목록을 반환
     const { articles, loading, error, readIds, favIds } = useArticleContext();
-    const { search, onType, onTypeEnd,clear, sort, onSort, section, onSection} = useSearch();
+    const {
+        search,
+        onType,
+        onTypeEnd,
+        clear,
+        sort,
+        onSort,
+        section,
+        onSection,
+    } = useSearch();
 
     const sorted = [...articles].sort((a, b) =>
         sort === "조회"
@@ -34,11 +43,24 @@ function ArticleList() {
     // 정렬과 필터를 모두 거친 기사 목록 내에서 즐겨찾기 여부로 나눈다.
     //  → NewsList 에 전달
     const shown = [
-        ...matched.filter(a => favIds.includes(a.id)),  // 즐겨찾기 된 기사
-        ...matched.filter(a => !favIds.includes(a.id)), // 즐겨찾기가 안된 기사
+        ...matched.filter((a) => favIds.includes(a.id)), // 즐겨찾기 된 기사
+        ...matched.filter((a) => !favIds.includes(a.id)), // 즐겨찾기가 안된 기사
     ];
 
+    // 세션별 건수 - 모든 기사들을 기준으로 가져온다.
     const countOf = (s) => articles.filter((a) => a.section === s).length;
+
+    // 각 세션의 기사 수를 하나의 문자열로 연결
+    const counts = SECTIONS.map((s) => s + " " + countOf(s)) // 섹션 종류 // 섹션 별 개수를 배열로 생성
+        .join(" · "); // 배열의 요소들을 하나의 문자열로 연결
+
+    // 기자별로 묶기
+    let reporters = [];
+    articles.forEach((a) => {
+        // 기자 목록(reporters)에 없으면 추가
+        if (!reporters.includes(a.reporter))
+            reporters = [...reporters, a.reporter];
+    });
 
     function reset() {
         clear();
@@ -48,7 +70,7 @@ function ArticleList() {
     useEffect(() => {
         document.title = search === "" ? "뉴스 목록" : `검색: ${search}`;
     }, [search]);
-    
+
     let body;
     if (loading) body = <p className="loading">불러오는 중...</p>;
     else if (error !== "")
@@ -62,10 +84,28 @@ function ArticleList() {
     else
         body = (
             <div>
-                {/* <button type="button" className="btn" onClick={retry}>새로 받기</button> */}
                 <ReloadButton>새로 받기</ReloadButton>
+                {/* 섹션별 기사 수 */}
+                <p className="counts">{counts}</p>
                 <TopThree articles={articles} />
                 <NewsList articles={shown} />
+                <hr />
+                {/* 기자 별 기사 표시 */}
+                <ul className="reporters">
+                    {/* 기자 별로 항목(li)를 작성(생성) */}
+                    {/*  → 기자 목록(reporters)에서 기자 이름을 하나씩 꺼내어 li 태그로 작성 */}
+                    {reporters.map((r) => (
+                        <li key={r}>
+                            {r}
+                            {/* 해당 기자(r)이 작성한 기사 목록 */}
+                            <ul>
+                                {articles
+                                    .filter(a => a.reporter === r)
+                                    .map(a => <li key={a.id}>{a.title}</li>)}
+                            </ul>
+                        </li>
+                    ))}
+                </ul>
             </div>
         );
 
@@ -82,7 +122,7 @@ function ArticleList() {
             <SearchForm
                 search={search}
                 onType={onType}
-                onTypeEnd={onTypeEnd}   // >> onTypeEnd 추가
+                onTypeEnd={onTypeEnd} // >> onTypeEnd 추가
                 sections={SECTIONS}
                 countOf={countOf}
                 section={section}
@@ -94,7 +134,11 @@ function ArticleList() {
                 onReset={reset}
             />
 
-            <button type="button" className="btn" onClick={() => setIsOnAuto(!isOnAuto)}>
+            <button
+                type="button"
+                className="btn"
+                onClick={() => setIsOnAuto(!isOnAuto)}
+            >
                 {isOnAuto ? "자동 갱신 끄기" : "자동 갱신 켜기"}
             </button>
             {isOnAuto && <AutoRefresh increase={increase} />}

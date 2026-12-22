@@ -177,3 +177,10 @@ article .meta {
     color: var(--muted);
 }
 
+p.counts {
+    margin: 16px 0;
+    /* 웹 폰트 크기(16px)의 1.25배 */
+    /*  → 웹 브라우저에 설정된 폰트 크기에 영향 */
+    font-size: 1.25rem;
+    color: var(--muted);
+}
