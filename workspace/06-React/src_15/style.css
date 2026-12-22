@@ -1,0 +1,186 @@
+:root {
+    --brand: #1f5065;
+    --brand-dark: #2a4553;
+    --bg: #f5f5f5;
+    --surface: #fff;
+    --on-brand: #fff;
+    --line: #ddd;
+    --text: #333;
+    --muted: #6f6f6f;
+    --gap: 16px;
+    --radius: 4px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, "Malgun Gothic", sans-serif;
+    line-height: 1.6;
+    background: var(--bg);
+    color: var(--text);
+    padding: var(--gap);
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: var(--gap);
+}
+
+/* 그룹 선택자(,)를 통해 */
+/* .card 인 요소와 .top 인 요소가 */
+/* 동일한 스타일로 설정 */
+.card, 
+.top {
+    background: var(--surface);
+    padding: var(--gap);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.card a {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.card dl {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.hot {
+    margin-right: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.badge {
+    display: inline-block;
+    margin-right: 6px;
+    background: var(--brand);
+    color: var(--on-brand);
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: var(--radius);
+    margin-bottom: 4px;
+}
+
+/* 버튼의 기본 스타일 */
+.btn {
+    display: block;
+    /* var() : CSS 변수의 값을 적용하기 위한 함수 */
+    background-color: var(--brand);
+    color:var(--on-brand);
+    border: none;
+    font-size: 14px;
+    padding: 8px var(--gap);
+    /* 상하 내부 여백: 8px */
+    /* 좌우 내부 여백: --gap(16px) */
+    border-radius: var(--radius);
+    cursor: pointer;
+    /* 마우스 커서 모양을 포인터로 설정 */
+}
+/* 버튼에 마우스 포인터가 올라간 경우(:hover) */
+.btn:hover {
+    /* 기존 배경보다 어두운 색상 */
+    background-color: var(--brand-dark);
+}
+
+.card a:focus-visible,
+.btn:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+
+ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--gap);
+}
+
+.loading, 
+.error, 
+.empty { 
+    padding: var(--gap);
+    color: var(--muted);
+}
+.error { color: #b3261e}
+
+.read {
+    opacity: .45;
+}
+
+.search {
+    /* 하위 요소들을 나란히 배치 */
+    /*  + 공간 배분 */
+    /*  + 크기 정렬 */
+    display: flex;
+    /* 교차축(현: 수직) 중앙 */
+    align-items: center;
+    /* 하위 요소들의 간격*/
+    gap:var(--gap);
+    /* 하위 요소들을 묶음 처리 = 두 줄 이상으로 배치 */
+    flex-wrap: wrap;
+
+    /* gap 속성은 하위 요소(FlexItem)간의 간격만 설정하기 때문에 */
+    /* 다른 외부 요소와의 간격은 margin 으로 설정해야한다. */
+    margin-bottom: var(--gap);
+}
+/* .search "안에 있는" input 과 */
+/* .search "안에 있는" select 를 선택 */
+/*  → 몇 중첩이든 선택이 가능하다. = 자손 선택자 */
+.search input,
+.search select { 
+    /* inherit = 상속  */
+    /*         =상위 요소(.search)의 속성 값을 그대로 물려받는다. */
+    font: inherit;
+    font-size: 14px;
+
+    /* 입력 요소의 외각과 입력하는 위치간의 간격 */
+    padding: 8px;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.top {
+    margin-bottom: var(--gap);
+}
+.top ol { 
+    list-style-position: inside; 
+}
+.top h2,
+article h2 {
+    margin-bottom: 8px;
+}
+article .meta {
+    /* --gap : CSS 상단에 작성된 CSS 변수 */
+    margin-bottom: var(--gap);
+    font-size: 14px;
+    color: var(--muted);
+}
+
+p.counts {
+    margin: 16px 0;
+    /* 웹 폰트 크기(16px)의 1.25배 */
+    /*  → 웹 브라우저에 설정된 폰트 크기에 영향 */
+    font-size: 1.25rem;
+    color: var(--muted);
+}
