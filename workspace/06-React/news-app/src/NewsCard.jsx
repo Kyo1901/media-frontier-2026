@@ -3,8 +3,12 @@ import { useArticleContext } from './ArticleContext';
 import Badge from './Badge';
 
 function NewsCard({ id, title, section, reporter, published, views }) {
-    const { readIds, toggleRead } = useArticleContext();
+    // 각 뉴스 카드마다 즐겨찾기 상태를 관리하기 위해 
+    // 컨텍스트에서 즐겨찾기 관련 속성을 반환
+    const { readIds, toggleRead, favIds, toggleFav } = useArticleContext();
     const isRead = readIds.includes(id);
+    // 해당 기사(id)의 즐겨찾기 여부
+    const isFav = favIds.includes(id);
 
     let label;
     if (views > 10000) label = "화제";
@@ -30,7 +34,12 @@ function NewsCard({ id, title, section, reporter, published, views }) {
                 <dd>{views ? views.toLocaleString() : " - "}</dd>
             </dl>
 
-            <button className="btn" onClick={() => toggleRead(id)}>{isRead ? "읽음" : "안읽음"}</button>
+            <button className="btn" onClick={() => toggleRead(id)}>
+                {isRead ? "읽음" : "안읽음"}
+            </button>
+            <button className="btn" onClick={() => toggleFav(id)}>
+                {isFav ? "즐겨찾기 취소" : "즐겨찾기"}
+            </button>
         </li>
     );
 }

@@ -17,14 +17,9 @@ function ArticleList() {
     const increase = () => setSeconds((x) => x + 1);
     const [isOnAuto, setIsOnAuto] = useState(false);
     
-    // 검색 관련 상태 변수는 Context 에서 제외했기 때문에 분리
-    // const { articles, loading, error, search, onType, clear, readIds } = useArticleContext();
-    // const [sort, setSort] = useState("최신");
-    // const [section, setSection] = useState("");
-    const { articles, loading, error, readIds } = useArticleContext();
+    // 즐겨찾기된 기사 목록을 반환
+    const { articles, loading, error, readIds, favIds } = useArticleContext();
     const { search, onType, onTypeEnd,clear, sort, onSort, section, onSection} = useSearch();
-    // → 현재 컴포넌트 내에서 setSort() 를 onSort() 로 치환
-    // → reset() 함수 내에서 정렬을 초기화하지 않는다. = 명령어 삭제
 
     const sorted = [...articles].sort((a, b) =>
         sort === "조회"
@@ -35,6 +30,13 @@ function ArticleList() {
         .filter((a) => search === "" || a.title.includes(search))
         .filter((a) => section === "" || a.section === section)
         .filter((a) => !popularOnly || a.views > 3000);
+
+    // 정렬과 필터를 모두 거친 기사 목록 내에서 즐겨찾기 여부로 나눈다.
+    //  → NewsList 에 전달
+    const shown = [
+        ...matched.filter(a => favIds.includes(a.id)),  // 즐겨찾기 된 기사
+        ...matched.filter(a => !favIds.includes(a.id)), // 즐겨찾기가 안된 기사
+    ];
 
     const countOf = (s) => articles.filter((a) => a.section === s).length;
 
@@ -63,7 +65,7 @@ function ArticleList() {
                 {/* <button type="button" className="btn" onClick={retry}>새로 받기</button> */}
                 <ReloadButton>새로 받기</ReloadButton>
                 <TopThree articles={articles} />
-                <NewsList articles={matched} />
+                <NewsList articles={shown} />
             </div>
         );
 
