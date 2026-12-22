@@ -3,18 +3,24 @@
 // Badge 의 스타일을 적용하기 위해 CSS 모듈을 포함
 import styles from './Badge.module.css'
 
+// MUI 의 Chip 으로 변경
+import Chip from "@mui/material/Chip";
+
+const colors = { 정치: "primary", 경제:"warning", 스포츠:"success" };
+
 function Badge({section}) {
-    // return <span className={[styles.badge, styles.section]}>{section}</span>;
-
-    // const className = styles.badge + " " + styles[section];
-    // → section 이 없는 경우 undefined 가 클래스에 붙게 된다.
-    
-    const className = [styles.badge, styles[section]]
-                        .filter(Boolean)    // 값의 유무를 가지고 필터
-                        .join(' ');         // 하나의 문자열로 연결
+    // const className = [styles.badge, styles[section]]
+    //                     .filter(Boolean) 
+    //                     .join(' ');      
+    // return <span className={className}>{section}</span>;
 
 
-    return <span className={className}>{section}</span>;
-}
+    return <Chip 
+            label={section} 
+            color={colors[section] ?? "default"}
+            size="small"
+            />
+            
+}   
 
 export default Badge;
