@@ -18,7 +18,7 @@ function NewsCard({ id, title, section, reporter, published, views }) {
     else if (views > 3000) label = "인기";
     else label = "보통";
     return (
-        <Card component="li" variant='elevation' className={isRead ? "read" : ""}>
+        <Card component="li" variant='elevation' className={isRead ? "card read" : "card"}>
             <CardContent>
                 {/* <li className={isRead ? "card read" : "card"}> */}
                 <Badge section={section} />

@@ -53,17 +53,25 @@ h1 {
     border-radius: var(--radius);
 }
 
-.card a {
-    font-size: 18px;
+.card a,
+ul li a {
+    display: block;
+    margin: 8px 0;
+    font-size: 1.25rem;
     font-weight: 600;
 }
 
 .card dl {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    font-size: 14px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 8px;
+    margin-bottom: 12px;
+    font-size: 1rem;
     color: var(--muted);
+}
+
+.card .btn {
+    margin-bottom: 8px;
 }
 
 .hot {
@@ -128,6 +136,15 @@ ul {
     opacity: .45;
 }
 
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gap);
+    margin-bottom: var(--gap);
+}
+
 .search {
     /* 하위 요소들을 나란히 배치 */
     /*  + 공간 배분 */
@@ -139,10 +156,6 @@ ul {
     gap:var(--gap);
     /* 하위 요소들을 묶음 처리 = 두 줄 이상으로 배치 */
     flex-wrap: wrap;
-
-    /* gap 속성은 하위 요소(FlexItem)간의 간격만 설정하기 때문에 */
-    /* 다른 외부 요소와의 간격은 margin 으로 설정해야한다. */
-    margin-bottom: var(--gap);
 }
 /* .search "안에 있는" input 과 */
 /* .search "안에 있는" select 를 선택 */
@@ -163,6 +176,12 @@ ul {
     color: var(--text);
 }
 
+.actions { 
+    display: flex; 
+    gap: 8px; 
+    align-items: center;
+}
+
 .top {
     margin-bottom: var(--gap);
 }
@@ -181,13 +200,12 @@ article .meta {
 }
 
 p.counts {
-    margin: 16px 0;
+    margin: 12px 0;
     /* 웹 폰트 크기(16px)의 1.25배 */
     /*  → 웹 브라우저에 설정된 폰트 크기에 영향 */
     font-size: 1.25rem;
     color: var(--muted);
 }
-
 
 nav {
     display: flex;
@@ -213,4 +231,39 @@ nav .btn.on {
 
 nav > a {
     text-align: center;
+}
+
+hr {
+    margin-top: 24px;
+
+    /* 기본 테두리 제거 */
+    border: none;
+    /* 위쪽만 테두리 설정 */
+    border-top: 1px solid var(--line);
+}
+
+ul.reporters { margin: 24px 0; }
+ul.reporters ul {
+    display: block;
+}
+ul.reporters > li {
+    padding: var(--gap);
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    font-weight: 600;
+}
+ul.reporters li li {
+    padding:0;
+    border:none;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+article {
+    padding: 24px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
 }
