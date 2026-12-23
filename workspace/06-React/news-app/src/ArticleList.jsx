@@ -84,20 +84,15 @@ function ArticleList() {
     else
         body = (
             <div>
-                <ReloadButton>새로 받기</ReloadButton>
-                {/* 섹션별 기사 수 */}
+                {/* <ReloadButton>새로 받기</ReloadButton> */}
                 <p className="counts">{counts}</p>
                 <TopThree articles={articles} />
                 <NewsList articles={shown} />
                 <hr />
-                {/* 기자 별 기사 표시 */}
                 <ul className="reporters">
-                    {/* 기자 별로 항목(li)를 작성(생성) */}
-                    {/*  → 기자 목록(reporters)에서 기자 이름을 하나씩 꺼내어 li 태그로 작성 */}
                     {reporters.map((r) => (
                         <li key={r}>
                             {r}
-                            {/* 해당 기자(r)이 작성한 기사 목록 */}
                             <ul>
                                 {articles
                                     .filter(a => a.reporter === r)
@@ -118,30 +113,35 @@ function ArticleList() {
                 seconds={seconds}
                 loading={loading}
             />
+            <div className="toolbar">
+                <SearchForm
+                    search={search}
+                    onType={onType}
+                    onTypeEnd={onTypeEnd} // >> onTypeEnd 추가
+                    sections={SECTIONS}
+                    countOf={countOf}
+                    section={section}
+                    onSection={onSection}
+                    sort={sort}
+                    onSort={onSort}
+                    popularOnly={popularOnly}
+                    onTogglePopular={() => setPopularOnly(!popularOnly)}
+                    onReset={reset}
+                />
 
-            <SearchForm
-                search={search}
-                onType={onType}
-                onTypeEnd={onTypeEnd} // >> onTypeEnd 추가
-                sections={SECTIONS}
-                countOf={countOf}
-                section={section}
-                onSection={onSection}
-                sort={sort}
-                onSort={onSort}
-                popularOnly={popularOnly}
-                onTogglePopular={() => setPopularOnly(!popularOnly)}
-                onReset={reset}
-            />
+                <div className="actions">
+                    <button
+                        type="button"
+                        className="btn"
+                        onClick={() => setIsOnAuto(!isOnAuto)}
+                    >
+                        {isOnAuto ? "자동 갱신 끄기" : "자동 갱신 켜기"}
+                    </button>
+                    {isOnAuto && <AutoRefresh increase={increase} />}
+                    <ReloadButton>새로 받기</ReloadButton>
+                </div>
+            </div>
 
-            <button
-                type="button"
-                className="btn"
-                onClick={() => setIsOnAuto(!isOnAuto)}
-            >
-                {isOnAuto ? "자동 갱신 끄기" : "자동 갱신 켜기"}
-            </button>
-            {isOnAuto && <AutoRefresh increase={increase} />}
             {body}
         </>
     );
