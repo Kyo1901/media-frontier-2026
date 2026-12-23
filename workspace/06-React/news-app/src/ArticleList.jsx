@@ -17,8 +17,8 @@ function ArticleList() {
     const increase = () => setSeconds((x) => x + 1);
     const [isOnAuto, setIsOnAuto] = useState(false);
 
-    // 즐겨찾기된 기사 목록을 반환
-    const { articles, loading, error, readIds, favIds } = useArticleContext();
+    // 일정시간마다 자동 생긴을 위해 retry 를 추가로 반환
+    const { articles, loading, error, readIds, favIds, retry } = useArticleContext();
     const {
         search,
         onType,
@@ -137,7 +137,7 @@ function ArticleList() {
                     >
                         {isOnAuto ? "자동 갱신 끄기" : "자동 갱신 켜기"}
                     </button>
-                    {isOnAuto && <AutoRefresh increase={increase} />}
+                    {isOnAuto && <AutoRefresh increase={increase} refresh={retry} />}
                     <ReloadButton>새로 받기</ReloadButton>
                 </div>
             </div>
