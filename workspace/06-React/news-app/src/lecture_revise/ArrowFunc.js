@@ -11,8 +11,8 @@ function defaultFunc2() {
     return "매개변수 없는 함수입니다.";
 }
 
-let res = defaultFunc(10, 20);
-res = defaultFunc2();
+// let res = defaultFunc(10, 20);
+// res = defaultFunc2();
 
 // 익명 함수
 const sum = function defaultFunc(arg1, arg2) {

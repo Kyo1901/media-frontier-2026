@@ -6,7 +6,9 @@ const initialState = { articles:[], loading:true, error:"" };
 // 상황 별 상태 값들을 하나의 객체로 만들어서 반환하는 함수
 function articlesReducer(state, action) {
     switch(action.type) {
-        case "시작": return { articles:[],          loading: true,  error: "" };
+        // 기존 기사가 없으면 "시작"을 통해 로드 화면을 표시
+        // 기존 시사가 있으면 기존 기사를 그대로 표시, 로딩 화면은 패스
+        case "시작": return { articles:state.articles,          loading: state.articles.length===0,  error: "" };
         case "성공": return { articles:action.list, loading: false, error: "" };
         case "실패": return { articles:[],          loading: false, error: action.message};
         default: throw new Error(`모르는 상황입니다. type=${action.type}`);

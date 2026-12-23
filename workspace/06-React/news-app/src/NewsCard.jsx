@@ -5,13 +5,7 @@ import Badge from './Badge';
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 
-// 카드 랜더링 수
-let cardRenders = 0;
-
 function NewsCard({ id, title, section, reporter, published, views }) {
-    cardRenders++;
-    console.log("카드: " + cardRenders);
-
     const { readIds, toggleRead, favIds, toggleFav } = useArticleContext();
     const isRead = readIds.includes(id);
     const isFav = favIds.includes(id);

@@ -1,7 +1,5 @@
 // Badge.jsx
 
-// Badge 의 스타일을 적용하기 위해 CSS 모듈을 포함
-import styles from './Badge.module.css'
 
 // MUI 의 Chip 으로 변경
 import Chip from "@mui/material/Chip";
