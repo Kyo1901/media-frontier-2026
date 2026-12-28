@@ -1,3 +1,5 @@
 site/
 site*/
 
+# Node 패키지 모듈
+node_modules/
