@@ -27,3 +27,24 @@ await writeFile(
 );
 // 새 항목을 추가해야한다면
 //  READ → 추가/수정/삭제 → WRITE(덮어쓰기)
+
+// ---------------------------------------------------
+// 첫 번째 기사의 제목
+console.log(articles[0].title);
+
+// 기사들의 조회수 총합과 평균
+//  - 조회수가 null 인 기사는 제외
+const withViews = articles.filter(a => a.views !== null);
+const total = withViews.reduce((total, a) => total + a.views, 0);
+const average = total / withViews.length;
+
+console.log("total: " + total);
+console.log("average: " + average);
+
+// 섹션별 기사 수를 파일에 저장
+const bySection = { };
+
+for(const a of articles) 
+    // 기존 섹션의 기사 수가 있으면 기존 값에서 + 1
+    // 기존 섹션의 기사 수가 없으면 0 에서 + 1
+    bySection[a.section] = (bySection[a.section] || 0) + 1;
