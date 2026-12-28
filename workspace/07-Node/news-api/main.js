@@ -1,20 +1,29 @@
 // main.js 
 
-// Node 의 파일 시스템 중 파일 읽기를 포함
+// Node 의 파일 시스템 중 파일 읽기/쓰기를 포함
 //  → import, export 문법을 통해 모듈을 읽으려면
 //    package.json 내의 type 을 module 로 지정해야한다.
-// import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 
 // default 없이 내보내기(export)가 되었기 때문에
 // 기능을 받을 때 중괄호로 받아야한다.
 import { countSection } from "./count.js";  // 확장자까지 작성!
 
-const articles = [
-    { section: "정치"},
-    { section: "경제"},
-    { section: "사회"},
-    { section: "사회"},
-];
+// articles.json 파일을 읽어오기 → 하나의 문자열로 읽어온다.
+const raw = await readFile("articles.json", "utf-8");
+console.log(raw.length);    // 72,296자
 
-console.log(countSection(articles, "정치"));    // 1
-console.log(countSection(articles, "사회"));    // 2
+// 읽어온 문자열을 JSON 형식의 데이터로 변환
+const articles = JSON.parse(raw);
+
+console.log(articles.length);                   // 500
+console.log(countSection(articles, "정치"));    // 115
+console.log(countSection(articles, "사회"));    // 121
+
+// 기사 요약 정보를 summary.json 에 작성
+await writeFile(
+    "summary.json",                             // 파일 명
+    JSON.stringify({articleCount:500}, null, 2) // 저장할 데이터(정보)
+);
+// 새 항목을 추가해야한다면
+//  READ → 추가/수정/삭제 → WRITE(덮어쓰기)
