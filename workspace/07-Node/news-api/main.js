@@ -48,3 +48,5 @@ for(const a of articles)
     // 기존 섹션의 기사 수가 있으면 기존 값에서 + 1
     // 기존 섹션의 기사 수가 없으면 0 에서 + 1
     bySection[a.section] = (bySection[a.section] || 0) + 1;
+
+await writeFile("sections.json", JSON.stringify(bySection, null, 2));
