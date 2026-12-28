@@ -17,7 +17,7 @@ workspace/
   03-Crawling/    Python 크롤링 — dayNN/
   (04)            의도적으로 비워 둔 번호
   05-JS/          JavaScript — dayNN/ 과 최종실습/
-  06-React/       React (Vite) — news-app/ 과 일차별 스냅샷 src_NN/
+  06-React/       React (Vite) — news-app/ · style-lab/ 과 일차별 스냅샷 src_NN/
 data/
   articles.sql    실습 데이터 (기사 500건)
   reporters.sql   실습 데이터 (기자)
@@ -63,8 +63,9 @@ Git 이 어렵다면 초록색 **Code → Download ZIP** 으로 받아도 됩니
 ## React 폴더 안내
 
 - `news-app/` — 실제로 실행되는 Vite 프로젝트(현재 진행본)입니다.
-- `src_01` ~ `src_12` — 일차별로 `src/` 를 따로 떠 둔 스냅샷입니다. 그날 어디까지 만들었는지 비교하는 용도입니다.
+- `src_01` ~ `src_16` — 일차별로 `src/` 를 따로 떠 둔 스냅샷입니다. 그날 어디까지 만들었는지 비교하는 용도입니다.
 - `lecture_demo/` — 수업 중 시연용 예제(8일차 커스텀 훅 등), `lecture_revise/` — 복습용 예제입니다.
+- `style-lab/` — MUI · Tailwind 스타일링 실습용 별도 Vite 프로젝트입니다. 실행은 `news-app` 과 같이 `npm install` 후 `npm run dev` 입니다.
 - 10일차부터 `react-router` 를 씁니다. `news-app` 을 처음 받았거나 `git pull` 뒤 에러가 나면 `npm install` 을 다시 실행하세요.
 
 ## 진행 현황
@@ -78,6 +79,6 @@ Git 이 어렵다면 초록색 **Code → Download ZIP** 으로 받아도 됩니
 | 크롤링 (Python) | 11/10 ~ 11/13 | ✅ 완료 |
 | 미니프로젝트 | 11/16 ~ 11/18 | ✅ 완료 |
 | JavaScript | 11/19 ~ 12/01 | ✅ 완료 (day01 ~ 09, 최종실습) |
-| React | 12/02 ~ 12/23 | 🔄 진행 중 (12일차까지) |
+| React | 12/02 ~ 12/23 | ✅ 완료 (16일차까지) |
 | Node | 12/28 ~ 01/14 | 예정 |
 | 프로젝트 지도 | 01/15 ~ 02/05 | 예정 |
