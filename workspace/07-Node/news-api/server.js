@@ -20,7 +20,8 @@ app.get("/", (req, res) => res.send("뉴스 API"));
 app.get("/api/articles", (req,res) => {
     // 섹션별 기사 목록을 전달
     //  - 섹션이 없으면 기사 전체 목록을 전달
-
+    //  - /api/articles                 → 기사 전체 목록
+    //  - /api/articles?section=정치    → 정치 기사 목록
     const section = req.query.section;
     
     // if(section) return res.json( articles.filter(a => a.section === section) );
@@ -40,7 +41,43 @@ app.get("/api/articles/:id", (req, res) => {
     if(!one) return res.status(404).json({error: "없는 기사"});
 
     res.json(one);
-})
+});
+
+// 기자별 기사 수를 전달
+app.get("/api/reporters", (req, res) => {
+    // 기자별 기사 수를 저장할 객체
+    //  = {"조채원": 43, "김예은": 43, "이지민": 39, ...}
+    const counts = {};
+    for (const a of articles)
+        counts[a.reporter] = (counts[a.reporter] || 0) + 1;
+
+    //  = {"조채원": 43, "김예은": 43, "이지민": 39, ...}
+    //  → [ ["조채원",43], ["김예은", 43], ["이지민", 39], ... ] 
+    const list = Object.entries(counts) // 객체 → 배열
+        .map(([reporter, count]) => ({ reporter, count }))
+        .sort((x, y) => y.count - x.count);
+    //  = [
+    //      {reporter:"조채원", count:43},
+    //      {reporter:"김예은", count:43},
+    //      {reporter:"이지민", count:39},
+    //      ...
+    //    ]
+    res.json(list);
+});
+
+app.get("/api/popular", (req, res) => {
+    // 제한 수
+    //  - 쿼리에 limit 이 있으면 쿼리에 전달된 값을 저장.
+    //    없으면 5 를 저장
+    const limit = Number(req.query.limit) || 5;
+
+    const ordered = articles
+        .filter(a => a.views !== null)
+        .sort((x, y) => y.views - x.views);
+    
+    res.json(ordered.slice(0, limit));
+});
+
 
 
 
