@@ -54,3 +54,15 @@ await writeFile("sections.json", JSON.stringify(bySection, null, 2));
 
 // 조회수가 1000 미만인 기사 수를 출력
 console.log("조회수 1000 미만인 기사: " + countUnder(articles, 1000));
+
+// 조회수가 가장 낮은 5건의 조회수
+//  → 조회수가 null 인 기사는 제외
+//  → 오름차순 정렬
+//  → 앞의 5건을 슬라이싱
+const lowest = articles                     // 전체 기사 목록
+    .filter(a => a.views !== null)          // null 이 아닌 기사
+    .sort((a, b) => a.views - b.views )     // 조회수 기준 오름차순 정렬
+    .slice(0, 5);                           // 0 <= index < 5 인 기사들을 반환
+
+console.log("최저 조회수 5건: " + lowest.map(a => a.views).join(", "));
+
