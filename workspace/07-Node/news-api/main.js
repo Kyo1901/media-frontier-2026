@@ -7,7 +7,7 @@ import { readFile, writeFile } from "node:fs/promises";
 
 // default 없이 내보내기(export)가 되었기 때문에
 // 기능을 받을 때 중괄호로 받아야한다.
-import { countSection } from "./count.js";  // 확장자까지 작성!
+import { countSection, countUnder } from "./count.js";  // 확장자까지 작성!
 
 // articles.json 파일을 읽어오기 → 하나의 문자열로 읽어온다.
 const raw = await readFile("articles.json", "utf-8");
@@ -50,3 +50,7 @@ for(const a of articles)
     bySection[a.section] = (bySection[a.section] || 0) + 1;
 
 await writeFile("sections.json", JSON.stringify(bySection, null, 2));
+
+
+// 조회수가 1000 미만인 기사 수를 출력
+console.log("조회수 1000 미만인 기사: " + countUnder(articles, 1000));
