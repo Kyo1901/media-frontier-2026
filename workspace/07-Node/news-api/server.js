@@ -17,7 +17,18 @@ app.get("/", (req, res) => res.send("뉴스 API"));
 
 // 기사 목록(JSON 형식)
 //  res.json = JSON.stringfy 와 "Content-Type: application/json" 을 동시에 처리
-app.get("/api/articles", (req,res) => res.json(articles));
+app.get("/api/articles", (req,res) => {
+    // 섹션별 기사 목록을 전달
+    //  - 섹션이 없으면 기사 전체 목록을 전달
+
+    const section = req.query.section;
+    
+    // if(section) return res.json( articles.filter(a => a.section === section) );
+    // res.json(articles);
+
+    const list = section ? articles.filter(a => a.section === section) : articles;
+    res.json(list);
+});
 
 // 기사 ID 를 지정하여 특정 기사를 응답
 app.get("/api/articles/:id", (req, res) => {
