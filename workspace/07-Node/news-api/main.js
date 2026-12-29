@@ -66,3 +66,15 @@ const lowest = articles                     // 전체 기사 목록
 
 console.log("최저 조회수 5건: " + lowest.map(a => a.views).join(", "));
 
+
+// 스포츠 섹션의 기사 제목들을 titles.json 파일에 작성(저장)
+//  → 파일을 직접 열어서 확인을 하고
+//    main.js 에서 첫 번째 기사 제목을 읽어와 출력
+
+const titles = articles
+    .filter(a => a.section === "스포츠")
+    .map(a => a.title);
+
+await writeFile("titles.json", JSON.stringify(titles, null, 2));
+const savedTitles = JSON.parse(await readFile("titles.json", "utf-8"));
+console.log(savedTitles[0]);
