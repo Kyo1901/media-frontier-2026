@@ -1,5 +1,4 @@
 // HTTP 서버
-import { equal } from "node:assert";
 import http from "node:http";
 
 http.createServer((req, res) => {
