@@ -19,6 +19,18 @@ app.get("/", (req, res) => res.send("뉴스 API"));
 //  res.json = JSON.stringfy 와 "Content-Type: application/json" 을 동시에 처리
 app.get("/api/articles", (req,res) => res.json(articles));
 
+// 기사 ID 를 지정하여 특정 기사를 응답
+app.get("/api/articles/:id", (req, res) => {
+    // 기사 목록에 요청한 ID 가 있는지 탐색(find)
+    const one = articles.find(a => a.id === Number(req.params.id));
+
+    // 기사 목록에 없는 ID 인 경우 404 코드를 응답으로 보낸다.
+    //  → 클라이언트에서도 기사가 없는 경우를 처리할 수 있도록 404 코드를 전달
+    if(!one) return res.status(404).json({error: "없는 기사"});
+
+    res.json(one);
+})
+
 
 
 // 포트 3000번으로 서버 켜기
