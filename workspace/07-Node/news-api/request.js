@@ -57,3 +57,33 @@ await check("[6]", async () => {
   const all = await get("/api/popular?limit=1000");     // 조회수가 null 인 기사가 빠졌는가
   return [three.value.length, three.value[0].views, "|", basic.value.length, "|", all.value.length];
 });
+
+await check("[7]", async () => {
+  const next = await get("/api/articles/3/next");
+  const last = await get("/api/articles/500/next");
+  return [next.status, next.value.id, "|", last.status, last.value.error];
+});
+// ✅ [7] 200 4 | 404 다음 기사 없음
+
+await check("[8]", async () => {
+  const one = await get("/api/reporters/" + encodeURIComponent("이지민"));
+  const none = await get("/api/reporters/" + encodeURIComponent("홍길동"));
+  return [one.status, one.value.reporter, one.value.count, "|", none.status, none.value.error];
+});
+// ✅ [8] 200 이지민 39 | 404 없는 기자
+
+await check("[9]", async () => {
+  const top = await get("/api/sections/" + encodeURIComponent("정치") + "/top");
+  const none = await get("/api/sections/" + encodeURIComponent("날씨") + "/top");
+  return [top.status, top.value.id, top.value.views, "|", none.status, none.value.error];
+});
+// ✅ [9] 200 400 154767 | 404 없는 섹션
+
+await check("[10]", async () => {
+  const both = await get("/api/articles?section=" + encodeURIComponent("정치") + "&limit=3");
+  const onlyLimit = await get("/api/articles?limit=3");
+  const all = await get("/api/articles");
+  return [both.value.length, "|", both.value.map((a) => a.id).join(" "), "|", onlyLimit.value.length, "|", all.value.length];
+});
+// ✅ [10] 3 | 1 10 20 | 3 | 500
+// 🔴 건수를 맨 앞에 찍는다. id 만 찍으면 115건도 1 10 20 으로 시작해 통과한다.
