@@ -25,9 +25,15 @@ app.use((req, res, next) => {
 // 클라이언트가 보낸 요청의 본문을 읽어 req.body 에 저장
 app.use(express.json());
 
+// 정적 파일 전달
+//  - public 폴더 내의 HTML, CSS, JS, 이미지 등의 파일을 전달
+app.use(express.static("public"));
+
 // 요청별 처리
 // 메인 페이지
-app.get("/", (req, res) => res.send("뉴스 API"));
+// app.get("/", (req, res) => res.send("뉴스 API"));
+// → 메인페이지는 public/index.html 이 담당하기 때문에
+//   해당 라우트는 제거
 
 // 기사 목록(JSON 형식)
 //  - res.json = JSON.stringfy 와 "Content-Type: application/json" 을 동시에 처리
