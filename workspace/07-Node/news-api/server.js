@@ -22,12 +22,24 @@ app.use((req, res, next) => {
     next();
 });
 
+// 요청 횟수 미들웨어
+let requestCount = 0;
+app.use((req, res, next) => {
+    // 요청 횟수를 1 증가
+    requestCount++;
+
+    // 다음 단계 넘어가기
+    next();
+});
+
 // 클라이언트가 보낸 요청의 본문을 읽어 req.body 에 저장
 app.use(express.json());
 
 // 정적 파일 전달
 //  - public 폴더 내의 HTML, CSS, JS, 이미지 등의 파일을 전달
 app.use(express.static("public"));
+
+
 
 // 요청별 처리
 // 메인 페이지
@@ -139,6 +151,10 @@ app.get("/api/sections/:section/top", (req, res) => {
 
     if(!top) return res.status(404).json({error: "없는 섹션"});
     res.json(top);
+});
+
+app.get("/api/stats", (req, res) => {
+    res.json({requestCount});
 });
 // ----------------------------------------------------------------------
 
