@@ -95,6 +95,18 @@ app.get("/api/articles/:id/next", (req, res) => {
     // 다음 기사의 정보를 JSON 으로 응답하기
     res.json(next);
 });
+
+// 기자 한 명의 이름과 기사 수를 응답으로 보내기
+app.get("/api/reporters/:name", (req, res) => {
+    // 요청한 기자 이름으로 기사를 탐색
+    const list = articles.filter(a => a.reporter === req.params.name);
+
+    if(list.length === 0) 
+        return res.status(404).json({error:"없는 기자"});
+
+    // 기자 이름과, 기자가 작성한 기사 수를 전달
+    res.json({reporter: req.params.name, count: list.length});
+});
 // ----------------------------------------------------------------------
 
 // 포트 3000번으로 서버 켜기
