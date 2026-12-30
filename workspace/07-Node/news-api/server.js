@@ -10,8 +10,19 @@ const articles = JSON.parse(await readFile("articles.json", "utf-8"));
 // express 로 서버를 생성
 const app = express();    // 새 서버 프로그램(application)을 생성
 
-// 요청별 처리
+// 로그 미들웨어
+//  - 클라이언트가 요청한 정보를 로그로 출력하는 중간 소프트웨어
+//  - 요청을 처리하기 전에 미들웨어에서 먼저 요청의 정보를 받고
+//    정보를 로그로 출력
+//  → 요청보다 선처리가 되어야하기 때문에 요청보다 위에 작성을 해야한다.
+app.use((req, res, next) => {
+    console.log("[로그]", req.method, req.url);
 
+    // 다음 단계로 넘어가기 위해서는 next() 를 호출해야한다.
+    next();
+});
+
+// 요청별 처리
 // 메인 페이지
 app.get("/", (req, res) => res.send("뉴스 API"));
 
@@ -120,8 +131,13 @@ app.get("/api/sections/:section/top", (req, res) => {
     if(!top) return res.status(404).json({error: "없는 섹션"});
     res.json(top);
 });
-
 // ----------------------------------------------------------------------
+
+// 우리가 지원하지 않는 경로가 요청으로 들어온 경우
+app.use((req, res) => {
+    res.status(404).json({error: "없는 주소"});
+});
+
 
 // 포트 3000번으로 서버 켜기
 app.listen(3000, error => {
