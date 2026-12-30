@@ -78,8 +78,24 @@ app.get("/api/popular", (req, res) => {
     res.json(ordered.slice(0, limit));
 });
 
+// ----------------------------------------------------------------------
+// 현재 기사에서 다음 기사 정보를 요청의 응답을 보내기
+app.get("/api/articles/:id/next", (req, res) => {
+    // 현재 기사(id)의 다음 기사의 ID 
+    //  → 경로의 정보가 있는 params 에는 문자열로만 저장되기 때문에
+    //    숫타 타입을 다루기 위해서는 Number() 함수를 사용해야한다.
+    const nextId = Number(req.params.id) + 1;
 
+    // 다음 기사의 ID 를 기준으로 기사를 탐색(find)
+    const next = articles.find(a => a.id === nextId);
 
+    // 다음 기사의 존재 여부를 검사
+    if(!next) return res.status(404).json({error: "다음 기사 없음"});
+
+    // 다음 기사의 정보를 JSON 으로 응답하기
+    res.json(next);
+});
+// ----------------------------------------------------------------------
 
 // 포트 3000번으로 서버 켜기
 app.listen(3000, error => {
