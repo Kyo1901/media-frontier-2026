@@ -16,19 +16,21 @@ const app = express();    // 새 서버 프로그램(application)을 생성
 app.get("/", (req, res) => res.send("뉴스 API"));
 
 // 기사 목록(JSON 형식)
-//  res.json = JSON.stringfy 와 "Content-Type: application/json" 을 동시에 처리
+//  - res.json = JSON.stringfy 와 "Content-Type: application/json" 을 동시에 처리
 app.get("/api/articles", (req,res) => {
     // 섹션별 기사 목록을 전달
     //  - 섹션이 없으면 기사 전체 목록을 전달
-    //  - /api/articles                 → 기사 전체 목록
-    //  - /api/articles?section=정치    → 정치 기사 목록
+    //  - /api/articles                         → 기사 전체 목록
+    //  - /api/articles?section=정치            → 정치 기사 목록
+    //  - /api/articles?section=정치&limit=3    → 정치 기사 목록(3개)
     const section = req.query.section;
-    
-    // if(section) return res.json( articles.filter(a => a.section === section) );
-    // res.json(articles);
 
+    // 요청한 limit 이 없는 경우에는 기사 전체
+    const limit = Number(req.query.limit) || articles.length;
+    
     const list = section ? articles.filter(a => a.section === section) : articles;
-    res.json(list);
+
+    res.json(list.slice(0, limit));
 });
 
 // 기사 ID 를 지정하여 특정 기사를 응답
