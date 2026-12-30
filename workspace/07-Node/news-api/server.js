@@ -16,7 +16,12 @@ const app = express();    // 새 서버 프로그램(application)을 생성
 //    정보를 로그로 출력
 //  → 요청보다 선처리가 되어야하기 때문에 요청보다 위에 작성을 해야한다.
 app.use((req, res, next) => {
-    console.log("[로그]", req.method, req.url);
+    // 시간 데이터를 반환
+    const time = new Date().toLocaleTimeString();
+    //  new Date()              : 현재 시각 데이터를 생성
+    //  toLocaleTimeString()    : 현재 PC 기준의 지역 시간대로 문자열 형식의 시간을 표현
+
+    console.log("[로그]", time, req.method, req.url);
 
     // 다음 단계로 넘어가기 위해서는 next() 를 호출해야한다.
     next();
