@@ -22,6 +22,9 @@ app.use((req, res, next) => {
     next();
 });
 
+// 클라이언트가 보낸 요청의 본문을 읽어 req.body 에 저장
+app.use(express.json());
+
 // 요청별 처리
 // 메인 페이지
 app.get("/", (req, res) => res.send("뉴스 API"));
@@ -132,6 +135,16 @@ app.get("/api/sections/:section/top", (req, res) => {
     res.json(top);
 });
 // ----------------------------------------------------------------------
+
+// 에코 기능(메아리)
+//  - 클라이언트가 보낸 요청을 그대로 응답으로 보내기
+app.post("/api/echo", (req, res) => {
+    // express.json() 을 통해 클라이언트가 보낸 본문이 req.body 에 저장
+    // req.body 를 그대로 클라이언트에 보내기
+    //  → express.json() 을 사용하지 않으면 req.body 는 undefined 이다.
+    res.json({received: req.body});
+});
+
 
 // 우리가 지원하지 않는 경로가 요청으로 들어온 경우
 app.use((req, res) => {
