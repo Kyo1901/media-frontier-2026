@@ -107,6 +107,18 @@ app.get("/api/reporters/:name", (req, res) => {
     // 기자 이름과, 기자가 작성한 기사 수를 전달
     res.json({reporter: req.params.name, count: list.length});
 });
+
+// 요청한 섹션의 조회수 1등 기사의 요청에 응답 보내기 
+app.get("/api/sections/:section/top", (req, res) => {
+    const top = articles
+        .filter(a => a.views !== null && a.section === req.params.section)
+        .sort((x, y) => y.views - x.views)[0];  
+        // 내림차순 정렬 후 첫 번째 원소 반환
+
+    if(!top) return res.status(404).json({error: "없는 섹션"});
+    res.json(top);
+});
+
 // ----------------------------------------------------------------------
 
 // 포트 3000번으로 서버 켜기
