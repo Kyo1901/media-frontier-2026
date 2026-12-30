@@ -32,6 +32,16 @@ app.use((req, res, next) => {
     next();
 });
 
+// 로그 저장 미들웨어
+//  - 최근 요청을 로그에 배열로 저장
+const logs = [];
+app.use((req, res, next) => {
+    // 요청의 메서드와 URL 주소를 배열에 저장
+    logs.push({method: req.method, url: req.url});
+    next();
+});
+
+
 // 클라이언트가 보낸 요청의 본문을 읽어 req.body 에 저장
 app.use(express.json());
 
@@ -155,6 +165,12 @@ app.get("/api/sections/:section/top", (req, res) => {
 
 app.get("/api/stats", (req, res) => {
     res.json({requestCount});
+});
+
+app.get("/api/logs", (req, res) => {
+    // 파이썬처럼 음수로 슬라이싱이 가능하다.
+    //  → 로그 기록 중 최신 기록 3개를 전달 
+    res.json(logs.slice(-3));
 });
 // ----------------------------------------------------------------------
 
