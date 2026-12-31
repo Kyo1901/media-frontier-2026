@@ -59,107 +59,132 @@ app.use((req, res, next) => {
     next();
 });
 
-
-const logs = [];
-app.use((req, res, next) => {
-    logs.push({method: req.method, url: req.url});
-    next();
-});
-
-
+/**
+ * JSON 본문 미들웨어. 요청 본문의 JSON 을 읽고 req.body 에 저장한다.\
+ * Content-Type 이 application/json 인 요청만 읽는다.
+ */
 app.use(express.json());
 
+/**
+ * 정적 파일 미들웨어. public 폴더의 HTML, CSS, JS, 이미지를 보낸다.\
+ * 첫 화면(/)은 public/index.html 이 맡는다.
+ */
 app.use(express.static("public"));
 
-
-
+/**
+ * 기사 목록을 보낸다.\
+ * 섹션으로 거르고 제한된 수만 보낸다.
+ * 
+ * @route GET /api/articles
+ * @param {string} [req.query.section]  섹션 이름. 없으면 모든 섹션
+ * @param {string} [req.query.sort]     정렬 기준. views 이면 조회수 높은 순. null 은 제외
+ * @param {number} [req.query.limit]    보낼 건수. 없으면 전부
+ * @return {Article[]}                  200 기사 배열. 맞는 기사가 없으면 빈 배열
+ * 
+ * @example
+ * GET /api/articles
+ * GET /api/articles?section=스포츠
+ * GET /api/articles?section=스포츠&limit=5
+ * GET /api/articles?sort=views&limit=5
+ */
 app.get("/api/articles", (req,res) => {
     const section = req.query.section;
-
+    const sort = req.query.sort;
     const limit = Number(req.query.limit) || articles.length;
-    
-    const list = section ? articles.filter(a => a.section === section) : articles;
+
+    let list = section ? articles.filter(a => a.section === section) : articles;
+
+    if(sort === "views") { 
+        list = list.filter(a => a.views !== null).sort((x, y) => y.views - x.views);
+    }
 
     res.json(list.slice(0, limit));
 });
 
+
+/**
+ * 기사 한 건을 보낸다.
+ * 
+ * @route GET /api/articles/:id
+ * @param {string} req.param.id 기사 번호
+ * @return {Article}            200 기사
+ * @return {{error: string}}    404 없는 기사
+ */
 app.get("/api/articles/:id", (req, res) => {
     const one = articles.find(a => a.id === Number(req.params.id));
-
     if(!one) return res.status(404).json({error: "없는 기사"});
-
     res.json(one);
 });
 
+/**
+ * 기자별 기사 건 수를 많은 순으로 보낸다.
+ * 
+ * @route GET /api/reporters
+ * @return {{reporter:string, count: number}[]}  200 기자 이름과 기사 수의 배열
+ */
 app.get("/api/reporters", (req, res) => {
     const counts = {};
     for (const a of articles)
         counts[a.reporter] = (counts[a.reporter] || 0) + 1;
-
     const list = Object.entries(counts) // 객체 → 배열
         .map(([reporter, count]) => ({ reporter, count }))
         .sort((x, y) => y.count - x.count);
     res.json(list);
 });
 
-app.get("/api/popular", (req, res) => {
-    // 제한 수
-    //  - 쿼리에 limit 이 있으면 쿼리에 전달된 값을 저장.
-    //    없으면 5 를 저장
-    const limit = Number(req.query.limit) || 5;
-
-    const ordered = articles
-        .filter(a => a.views !== null)
-        .sort((x, y) => y.views - x.views);
-    
-    res.json(ordered.slice(0, limit));
-});
-
-app.get("/api/articles/:id/next", (req, res) => {
-    const nextId = Number(req.params.id) + 1;
-    const next = articles.find(a => a.id === nextId);
-    if(!next) return res.status(404).json({error: "다음 기사 없음"});
-    res.json(next);
-});
-
+/**
+ * 기자 한 명의 이름과 기사 건 수를 보낸다.
+ * 
+ * @route GET /api/reporters/:name
+ * @param {string} req.param.name               기자 이름
+ * @return {{reporter: string, count: number}}  200 기자 이름과 기사 건 수
+ * @return {{error: string}}                    404 없는 기자
+ */
 app.get("/api/reporters/:name", (req, res) => {
-    const list = articles.filter(a => a.reporter === req.params.name);
-    if(list.length === 0) 
-        return res.status(404).json({error:"없는 기자"});
-
-    res.json({reporter: req.params.name, count: list.length});
+    const list = articles.filter((a) => a.reporter === req.params.name);
+    if (list.length === 0) return res.status(404).json({ error: "없는 기자" });
+    res.json({ reporter: req.params.name, count: list.length });
 });
 
-app.get("/api/sections/:section/top", (req, res) => {
-    const top = articles
-        .filter(a => a.views !== null && a.section === req.params.section)
-        .sort((x, y) => y.views - x.views)[0];  
-        // 내림차순 정렬 후 첫 번째 원소 반환
-
-    if(!top) return res.status(404).json({error: "없는 섹션"});
-    res.json(top);
-});
-
+/**
+ * 서버가 뜬 뒤 받은 요청 수를 보낸다.
+ * 
+ * @route GET /api/stats
+ * @return {{requestCount: number}} 200 요청 수
+ */
 app.get("/api/stats", (req, res) => {
     res.json({requestCount});
 });
 
-app.get("/api/logs", (req, res) => {
-    res.json(logs.slice(-3));
-});
-// ----------------------------------------------------------------------
-
+/**
+ * 받은 본문을 그대로 돌려보낸다.
+ * 
+ * @route POST /api/echo
+ * @param {Object} req.body     요청 본문
+ * @returns {{received: Object}}  200 받은 본문
+ */
 app.post("/api/echo", (req, res) => {
     res.json({received: req.body});
 });
 
-
+/**
+ * 404 미들웨어. 위의 어느 라우트에도 받지 않은 요청에 응답한다.\
+ * 반드시 라우트보다 아래에 작성이 되어야한다.
+ * 
+ * @param {express.Request}  req    요청
+ * @param {express.Response} res    응답
+ * @returns {{error: string}}       404 없는 주소
+ */
 app.use((req, res) => {
     res.status(404).json({error: "없는 주소"});
 });
 
-
+/**
+ * 3000번 포트에서 서버를 실행한다.
+ * @param {Error} [error] 포트를 이미 쓰고 있으면 EADDRINUSE 오류가 들어온다.
+ * @returns {void}
+ */
 app.listen(3000, error => {
     if (error) throw error;
     console.log("[서버] http://localhost:3000");
-});
+}); 
