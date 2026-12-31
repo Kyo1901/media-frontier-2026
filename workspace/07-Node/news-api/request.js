@@ -1,23 +1,26 @@
 // ============================================================
-//  request.js — 3일차 확인 도구 (다른 터미널에서  node request.js)  · 실습 ④ = [1]~[3] · 실습 ⑤ = [4] ★[5]
+//  request.js — 4일차 확인 도구 (다른 터미널에서  node request.js)
 //
-//  🔴 순서가 정해져 있습니다 — ★[5] 의 «요청 수»가 이 순서로 셉니다. 고치지 마십시오.
-//  🔴 ★[5] 의 7 은 «서버를 새로 띄운 직후 한 번» 돌렸을 때입니다. 두 번 돌리면 14,
-//     그 사이 브라우저로 열었으면 더 늘어납니다 — server.js 를 한 번 더 저장(--watch 가 다시 띄움)하고 다시 돌리십시오.
-//  서버 터미널에는 [로그] 줄이 요청마다 찍혀야 합니다([1]).
-//  🔴 [2] 를 하고 나면 안 만든 문항은 「아직」 대신 «404 …» 로 찍힙니다 — 404 가 JSON 이 됐으니 정상입니다.
+//  🔴 «서버를 새로 띄운 직후 한 번»만 돌리십시오. 기사를 만들고 · 고치고 · 지우므로
+//     두 번 돌리면 번호가 달라집니다. 다시 하려면 server.js 에 빈 줄 하나 넣고 저장(--watch 가 다시 띄움)한 뒤 한 번.
+//  🔴 순서가 정해져 있습니다 — 고치지 마십시오.
 // ============================================================
 
 const BASE = process.env.BASE || "http://localhost:3000";
 
-async function get(route, options) {
+async function send(method, route, body) {
+  const options = { method: method };
+  if (body !== undefined) {
+    options.headers = { "Content-Type": "application/json" };
+    options.body = JSON.stringify(body);
+  }
   const response = await fetch(BASE + route, options);
   const text = await response.text();
   let value = null;
   try { value = JSON.parse(text); } catch { value = text; }
-  // 아직 안 만든 자리면 Express 가 «Cannot GET/POST …» HTML 을 준다 — 「아직」으로 찍는다
-  if (typeof value === "string" && /Cannot (GET|POST)/.test(value)) throw new Error("아직 없는 주소 " + route + " (404 가 아직 HTML)");
-  return { status: response.status, type: response.headers.get("content-type"), value };
+  if (response.status === 404 && value && value.error === "없는 주소") throw new Error(`아직 없는 자리 ${method} ${route}`);
+  if (response.status === 500) throw new Error(`서버 오류(500) ${method} ${route} — 서버 터미널의 빨간 줄을 보십시오`);
+  return { status: response.status, value, text };
 }
 
 async function check(id, task) {
@@ -25,40 +28,37 @@ async function check(id, task) {
   catch (e) { console.log(id, "아직", "—", e.message); }
 }
 
-// ① 요청 1
 await check("[1]", async () => {
-  const r = await get("/api/articles/3");
-  return [r.status, r.value.title, "— 서버 터미널에 [로그] 줄이 찍혔습니까"];
+  const r = await send("POST", "/api/articles", { title: "새 기사", section: "IT", reporter: "강사", views: 0 });
+  return [r.status, r.value.id, r.value.title, r.value.section];
 });
 
-// ② 요청 2
 await check("[2]", async () => {
-  const r = await get("/api/nothing");
-  return [r.status, r.type.split(";")[0], r.value.error];
+  const one = await send("GET", "/api/articles/501");
+  if (one.status === 404) throw new Error("501번이 아직 없습니다 — [1](POST) 이 되면 생깁니다");
+  const all = await send("GET", "/api/articles");
+  return [one.status, one.value.title, "|", all.value.length];
 });
 
-// ③ 요청 3
 await check("[3]", async () => {
-  const r = await get("/api/echo", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },     // 🔴 이 줄이 있어야 express.json 이 읽습니다
-    body: JSON.stringify({ title: "테스트 기사", views: 7 }),
-  });
-  return [r.status, r.value.received?.title, r.value.received?.views];
+  const updatedRes = await send("PUT", "/api/articles/501", { title: "고친 기사" });
+  const reread = await send("GET", "/api/articles/501");               // 고친 것이 «남았는가» 다시 읽는다
+  const none = await send("PUT", "/api/articles/9999", { title: "x" });
+  return [updatedRes.status, updatedRes.value.title, updatedRes.value.section, "|", reread.value.title, "|", none.status, none.value.error];
 });
 
-// ④ 요청 4 · 5 · 6
 await check("[4]", async () => {
-  const home = await get("/");
-  const css = await get("/style.css");
-  const missing = await get("/images/missing.png");
-  const title = String(home.value).match(/<title>(.*?)<\/title>/)?.[1];
-  if (!title) throw new Error("/ 가 아직 화면이 아닙니다 — static 을 걸고 GET / 를 지웠습니까");
-  return [home.status, title, "|", css.status, css.type.split(";")[0], "|", missing.status, missing.value.error];
+  const deleted = await send("DELETE", "/api/articles/501");
+  const reread = await send("GET", "/api/articles/501");
+  const deletedAgain = await send("DELETE", "/api/articles/501");
+  return [deleted.status, JSON.stringify(deleted.text), "|", reread.status, "|", deletedAgain.status];
 });
 
-// ⑤ 요청 7
 await check("[5]", async () => {
-  const r = await get("/api/stats");
-  return [r.status, r.value.requestCount];
+  const noTitle = await send("POST", "/api/articles", { section: "IT" });
+  await send("DELETE", "/api/articles/3");                        // 가운데 하나를 지운 뒤
+  const created = await send("POST", "/api/articles", { title: "또 새 기사" });
+  const all = await send("GET", "/api/articles");
+  const sameIdCount = all.value.filter((a) => a.id === created.value.id).length;
+  return [noTitle.status, noTitle.value.error, "|", created.status, created.value.id, sameIdCount];
 });

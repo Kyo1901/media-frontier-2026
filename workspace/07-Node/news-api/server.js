@@ -22,7 +22,7 @@ import { readFile } from "node:fs/promises";
  * 서버가 실행할 때 한 번 읽는다.
  * @type {Article[]}
  */
-const articles = JSON.parse(await readFile("articles.json", "utf-8"));
+let articles = JSON.parse(await readFile("articles.json", "utf-8"));
 
 /** Express 서버 */
 const app = express();    
@@ -101,6 +101,25 @@ app.get("/api/articles", (req,res) => {
     res.json(list.slice(0, limit));
 });
 
+/**
+ * 새 기사를 추가한다.
+ * 
+ * @route POST /api/articles
+ * @param {Object} req.body     새 기사의 내용(id 제외)
+ * @returns {Article}           201 새 기사(id 포함)
+ */
+app.post("/api/articles", (req, res) => {
+    // 기사 데이터가 온전히 왔는지 확인
+    if (!req.body.title) return res.status(400).json({error: "제목이 없습니다."});
+
+    const created = {
+        id: Math.max(...articles.map(a => a.id)) + 1,
+        ...req.body
+    };
+    articles.push(created);
+    res.status(201).json(created);  // 200
+});
+
 
 /**
  * 기사 한 건을 보낸다.
@@ -114,6 +133,48 @@ app.get("/api/articles/:id", (req, res) => {
     const one = articles.find(a => a.id === Number(req.params.id));
     if(!one) return res.status(404).json({error: "없는 기사"});
     res.json(one);
+});
+
+/**
+ * 기사 하나를 고친다.
+ * 
+ * @route PUT /api/articles/:id
+ * @param {string} req.params.id    기사 번호
+ * @param {Object} req.body         고칠 칸만 담은 객체
+ * @returns {Articles}              200 고친 기사
+ * @returns {{error: string}}       404 없는 기사
+ */
+app.put("/api/articles/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const one = articles.find((a) => a.id === id);
+    if (!one) return res.status(404).json({ error: "없는 기사" });
+
+    // 기사 데이터가 온전히 왔는지 확인
+    //  → POST 처럼  !req.body.title 으로 검사할 경우
+    //    제목이 전달되지 않은 경우도 처리될 수 있다.
+    //  → 해당 라우트에서는 고칠 속성만 받기 때문에 전달되지 않는 속성이 있을 수 있음 
+    if (req.body.title === "")
+        return res.status(400).json({ error: "제목이 없습니다." });
+
+    const updated = { ...one, ...req.body };
+    articles = articles.map((a) => (a.id === id ? updated : a));
+    res.json(updated);
+});
+
+/**
+ * 기사 하나를 지운다.
+ * 
+ * @route DELETE /api/articles/:id
+ * @param {string} req.params.id    기사 번호
+ * @returns {void}                  204 본문 없음
+ * @returns {{error: string}}       404 없는 기사
+ */
+app.delete("/api/articles/:id", (req, res) => { 
+    const id = Number(req.params.id);
+    if(!articles.some(a => a.id === id)) 
+        return res.status(404).json({ error: "없는 기사" });
+    articles = articles.filter(a => a.id !== id);
+    res.sendStatus(204);
 });
 
 /**
